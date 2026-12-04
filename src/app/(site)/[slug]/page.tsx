@@ -19,7 +19,7 @@ async function getPage(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const page = await getPage(slug)
-  return { title: page ? `${page.title} – WSO Festival` : 'WSO Festival' }
+  return { title: page ? `${page.title} – WSO TV & Film Festival` : 'WSO TV & Film Festival' }
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

@@ -2,7 +2,7 @@ import { getClient } from '../../../lib'
 import { GuestCard } from '../../../components/GuestCard'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Guests – WSO Festival' }
+export const metadata = { title: 'Guests – WSO TV & Film Festival' }
 
 export default async function GuestsPage() {
   const payload = await getClient()

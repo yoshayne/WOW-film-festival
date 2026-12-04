@@ -9,7 +9,7 @@ import { DEFAULT_NAV, getClient } from '../../lib'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'WSO Theatre, Film & Creative Arts Festival – Columbia, SC',
+  title: 'WSO TV & Film Festival – Columbia, SC',
   description: 'A celebration of film, theatre and creative storytelling. Columbia, South Carolina.',
 }
 

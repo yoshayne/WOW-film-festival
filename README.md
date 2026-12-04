@@ -1,6 +1,6 @@
 # WSO Festival Website
 
-Public website + staff admin for the WSO Theatre, Film & Creative Arts Festival.
+Public website + staff admin for the WSO TV & Film Festival.
 Built with Next.js and Payload CMS, PostgreSQL, deployed from GitHub to Railway.
 
 - Website: `/`

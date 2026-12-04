@@ -39,7 +39,7 @@ export default async function Home() {
         <div className="wrap hero-inner">
           <div className="lockup">
             <img className="mark" src="/brand/wso-mark.webp" alt="WSO" />
-            <h1 className="eyebrow">{v(h.eyebrow, 'Theatre, Film & Creative Arts')}</h1>
+            <h1 className="eyebrow">{v(h.eyebrow, 'TV & Film')}</h1>
             <div className="festival-word">{v(h.festivalWord, 'Festival')}</div>
             <div className="cityyear">{v(h.cityYear, 'Columbia, SC 2026')}</div>
           </div>

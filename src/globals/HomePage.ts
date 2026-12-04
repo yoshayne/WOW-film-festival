@@ -13,7 +13,7 @@ export const HomePage: GlobalConfig = {
       admin: { initCollapsed: false },
       fields: [
         { name: 'heroImage', type: 'upload', relationTo: 'media', admin: { description: 'Background image. Leave empty to use the default camera image.' } },
-        { name: 'eyebrow', type: 'text', defaultValue: 'Theatre, Film & Creative Arts' },
+        { name: 'eyebrow', type: 'text', defaultValue: 'TV & Film' },
         { name: 'festivalWord', type: 'text', defaultValue: 'Festival' },
         { name: 'cityYear', type: 'text', defaultValue: 'Columbia, SC 2026' },
         { name: 'dates', type: 'text', defaultValue: 'Apr 30 – May 02, 2026' },

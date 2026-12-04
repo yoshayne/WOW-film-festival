@@ -3,6 +3,18 @@ import { doc, h2, p, ul } from './lexical'
 
 // Starter pages, adapted from the existing wsofestival.com site for the 2027 TV & Film festival.
 // They are created once, then belong to the staff: edit or delete them freely in the admin.
+const TEAM = [
+  'Tangie Beaty, Executive Producer',
+  'Josetra Baxter, Executive Producer',
+  'Tamara Finkbeiner, Executive Producer',
+  'Shayne Johnson, Visual Communications Director',
+  'Donna Johnson, Technical Experience Director',
+  'Tanisha Brown, Festival Director',
+  'Festival Coordinator (position open)',
+  'Festival Administrative Assistant (position open)',
+  'Festival Experience Coordinator (position open)',
+]
+
 const PAGES = [
   {
     slug: 'about',
@@ -41,16 +53,7 @@ const PAGES = [
         blockType: 'text',
         content: doc(
           h2('Meet the team'),
-          ul([
-            'Tangie Beaty, Festival Director',
-            'Josetra Baxter, Marketing & PR Director',
-            'Tamara Finkbeiner, Visual Communications Director',
-            'Donna Johnson, Sponsorship & Technical Experience Director',
-            'Arischa Conner, Programming Lead',
-            'Tanisha Brown, Operations Lead',
-            'Queen Hall, Administrative Director',
-            'Knakea Robinson Macon, Administrative Assistant',
-          ]),
+          ul(TEAM),
         ),
       },
       {
@@ -196,5 +199,23 @@ export async function removeTheatreDefaults(payload: Payload) {
       await payload.updateGlobal({ slug: 'site-settings', data: { footerTagline: 'A creative community\nfor film and television' } as any })
   } catch {
     // Nothing to tidy, or tables not ready yet.
+  }
+}
+
+/** One-time update of the About page team list on sites that still have the original 2026-based list. */
+export async function updateTeamList(payload: Payload) {
+  try {
+    const found = await payload.find({ collection: 'pages', where: { slug: { equals: 'about' } }, limit: 1, depth: 0 })
+    const page: any = found.docs[0]
+    if (!page || !JSON.stringify(page.sections).includes('Josetra Baxter, Marketing & PR Director')) return
+    const sections = (page.sections ?? []).map((b: any) =>
+      b.blockType === 'text' && JSON.stringify(b.content).includes('Josetra Baxter, Marketing & PR Director')
+        ? { ...b, content: doc(h2('Meet the team'), ul(TEAM)) }
+        : b,
+    )
+    await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+    payload.logger.info('About page team list updated.')
+  } catch {
+    // Nothing to update.
   }
 }

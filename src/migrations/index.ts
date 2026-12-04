@@ -8,6 +8,7 @@ import * as migration_20261204_015648_tiktok from './20261204_015648_tiktok';
 import * as migration_20261204_020005_starter_pages from './20261204_020005_starter_pages';
 import * as migration_20261204_020540_live_preview_autosave from './20261204_020540_live_preview_autosave';
 import * as migration_20261204_023645_media_alt_optional from './20261204_023645_media_alt_optional';
+import * as migration_20261204_025043_bucket_check from './20261204_025043_bucket_check';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261204_023645_media_alt_optional.up,
     down: migration_20261204_023645_media_alt_optional.down,
-    name: '20261204_023645_media_alt_optional'
+    name: '20261204_023645_media_alt_optional',
+  },
+  {
+    up: migration_20261204_025043_bucket_check.up,
+    down: migration_20261204_025043_bucket_check.down,
+    name: '20261204_025043_bucket_check'
   },
 ];

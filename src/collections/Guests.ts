@@ -19,7 +19,7 @@ export const Guests: CollectionConfig = {
     { name: 'photo', type: 'upload', relationTo: 'media' },
     { name: 'bio', type: 'richText' },
     { name: 'year', type: 'number', defaultValue: 2027, admin: { description: 'Festival year this guest appears in.' } },
-    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Show on the home page (also pick them in Home Page → Featured guests).' } },
+    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Show on the home page (up to 3 spots; guests picked in Home Page → Featured guests come first).' } },
     {
       name: 'slug',
       type: 'text',

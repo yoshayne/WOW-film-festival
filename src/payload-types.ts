@@ -346,7 +346,7 @@ export interface Guest {
    */
   year?: number | null;
   /**
-   * Show on the home page (also pick them in Home Page → Featured guests).
+   * Show on the home page (up to 3 spots; guests picked in Home Page → Featured guests come first).
    */
   featured?: boolean | null;
   /**

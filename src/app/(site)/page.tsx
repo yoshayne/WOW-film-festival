@@ -28,7 +28,23 @@ export default async function Home() {
   const heroBg = mediaUrl(h.heroImage, 'wide', '/brand/hero-camera.webp')
   const colBg = mediaUrl(h.columbiaImage, 'wide', '/brand/columbia-skyline.webp')
   const cats = h.categories?.length ? h.categories : DEFAULT_CATS
+  // Guests picked in Home Page → Featured guests come first; the rest of the 3 spots are filled with guests ticked "Featured".
   const guests: any[] = (h.featuredGuests ?? []).filter((g: any) => typeof g === 'object')
+  if (guests.length < 3) {
+    try {
+      const more = await payload.find({
+        collection: 'guests',
+        where: { featured: { equals: true } },
+        sort: '-updatedAt',
+        limit: 6,
+        depth: 1,
+      })
+      for (const g of more.docs as any[]) {
+        if (guests.length >= 3) break
+        if (!guests.some((x) => x.id === g.id)) guests.push(g)
+      }
+    } catch {}
+  }
   const slots = [0, 1, 2].map((i) => guests[i] ?? null)
   const ticketUrl = settings?.ticketUrl || '/passes'
 

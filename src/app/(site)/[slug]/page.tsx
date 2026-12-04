@@ -3,7 +3,6 @@ import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
 import { getClient } from '../../../lib'
 import { Blocks } from '../../../components/Blocks'
-import { LivePreviewRefresh } from '../../../components/LivePreviewRefresh'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +33,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!page) notFound()
   return (
     <>
-      {preview ? <LivePreviewRefresh /> : null}
       <div className="page-head">
         <div className="wrap">
           <h1>{page.title}</h1>

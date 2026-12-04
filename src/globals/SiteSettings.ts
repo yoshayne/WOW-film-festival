@@ -4,7 +4,7 @@ import { isLoggedIn } from '../access'
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site Settings',
-  admin: { group: 'Settings' },
+  admin: { group: 'Settings', livePreview: { url: '/' } },
   access: { read: () => true, update: isLoggedIn },
   fields: [
     {

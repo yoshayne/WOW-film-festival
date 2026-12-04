@@ -5,6 +5,7 @@ export const Passes: CollectionConfig = {
   slug: 'passes',
   labels: { singular: 'Pass', plural: 'Passes' },
   admin: {
+    livePreview: { url: '/passes' },
     useAsTitle: 'name',
     group: 'Content',
     defaultColumns: ['name', 'price', 'status', 'sortOrder', 'published'],

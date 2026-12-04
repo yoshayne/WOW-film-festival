@@ -12,6 +12,7 @@ export const Events: CollectionConfig = {
   slug: 'events',
   labels: { singular: 'Event', plural: 'Schedule / Events' },
   admin: {
+    livePreview: { url: '/schedule' },
     useAsTitle: 'title',
     group: 'Content',
     defaultColumns: ['title', 'category', 'startAt', 'location', 'published'],

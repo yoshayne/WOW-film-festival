@@ -1,3 +1,4 @@
+import { LivePreviewRefresh } from '../../components/LivePreviewRefresh'
 import type { Metadata } from 'next'
 import '@fontsource-variable/montserrat'
 import '@fontsource-variable/source-sans-3'
@@ -32,6 +33,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </head>
       <body style={{ margin: 0, background: '#02070b' }}>
         <div className="site">
+          <LivePreviewRefresh />
           <Header items={nav} />
           <main>{children}</main>
           <Footer tagline={settings?.footerTagline} social={settings?.social} />

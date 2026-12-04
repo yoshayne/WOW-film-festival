@@ -1,0 +1,111 @@
+import type { Block, CollectionConfig } from 'payload'
+import { isLoggedIn } from '../access'
+import { linkFields } from '../fields/link'
+
+const slugify = (v: string) =>
+  v.toLowerCase().trim().replace(/[^a-z0-9/]+/g, '-').replace(/(^-|-$)/g, '')
+
+const TextBlock: Block = {
+  slug: 'text',
+  labels: { singular: 'Text', plural: 'Text sections' },
+  fields: [{ name: 'content', type: 'richText', required: true }],
+}
+
+const ImageBlock: Block = {
+  slug: 'image',
+  labels: { singular: 'Image', plural: 'Images' },
+  fields: [
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
+    { name: 'caption', type: 'text' },
+    {
+      name: 'width',
+      type: 'select',
+      defaultValue: 'wide',
+      options: [
+        { label: 'Narrow', value: 'narrow' },
+        { label: 'Wide', value: 'wide' },
+        { label: 'Full width', value: 'full' },
+      ],
+    },
+  ],
+}
+
+const ImageTextBlock: Block = {
+  slug: 'imageText',
+  labels: { singular: 'Image + text', plural: 'Image + text sections' },
+  fields: [
+    { name: 'image', type: 'upload', relationTo: 'media', required: true },
+    { name: 'heading', type: 'text' },
+    { name: 'content', type: 'richText' },
+    {
+      name: 'imageSide',
+      type: 'select',
+      defaultValue: 'left',
+      options: [
+        { label: 'Image on left', value: 'left' },
+        { label: 'Image on right', value: 'right' },
+      ],
+    },
+    ...linkFields(),
+  ],
+}
+
+const GuestGridBlock: Block = {
+  slug: 'guestGrid',
+  labels: { singular: 'Guest grid', plural: 'Guest grids' },
+  fields: [
+    { name: 'heading', type: 'text', defaultValue: 'Guests' },
+    {
+      name: 'guests',
+      type: 'relationship',
+      relationTo: 'guests',
+      hasMany: true,
+      admin: { description: 'Leave empty to show every guest.' },
+    },
+  ],
+}
+
+const CtaBlock: Block = {
+  slug: 'cta',
+  labels: { singular: 'Call to action', plural: 'Calls to action' },
+  fields: [
+    { name: 'heading', type: 'text', required: true },
+    { name: 'text', type: 'textarea' },
+    ...linkFields(),
+  ],
+}
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  admin: {
+    useAsTitle: 'title',
+    group: 'Content',
+    defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    description: 'Create new pages here. Add sections, then publish. Add the page to the menu in Site Settings.',
+  },
+  versions: { drafts: true },
+  access: {
+    read: ({ req: { user } }) => (user ? true : { _status: { equals: 'published' } }),
+    create: isLoggedIn,
+    update: isLoggedIn,
+    delete: isLoggedIn,
+  },
+  fields: [
+    { name: 'title', type: 'text', required: true },
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: { position: 'sidebar', description: 'Web address, e.g. "about" becomes /about' },
+      hooks: { beforeValidate: [({ value }) => (value ? slugify(String(value)) : value)] },
+    },
+    { name: 'intro', type: 'textarea', admin: { description: 'Optional short line shown under the title.' } },
+    {
+      name: 'sections',
+      type: 'blocks',
+      blocks: [TextBlock, ImageBlock, ImageTextBlock, GuestGridBlock, CtaBlock],
+    },
+  ],
+}

@@ -1,0 +1,72 @@
+import type { GlobalConfig } from 'payload'
+import { isLoggedIn } from '../access'
+
+export const HomePage: GlobalConfig = {
+  slug: 'home-page',
+  label: 'Home Page',
+  admin: { group: 'Content', description: 'Everything on the home page can be changed here.' },
+  access: { read: () => true, update: isLoggedIn },
+  fields: [
+    {
+      type: 'collapsible',
+      label: 'Hero (top section)',
+      admin: { initCollapsed: false },
+      fields: [
+        { name: 'heroImage', type: 'upload', relationTo: 'media', admin: { description: 'Background image. Leave empty to use the default camera image.' } },
+        { name: 'eyebrow', type: 'text', defaultValue: 'Theatre, Film & Creative Arts' },
+        { name: 'festivalWord', type: 'text', defaultValue: 'Festival' },
+        { name: 'cityYear', type: 'text', defaultValue: 'Columbia, SC 2026' },
+        { name: 'dates', type: 'text', defaultValue: 'Apr 30 – May 02, 2026' },
+        { name: 'location', type: 'text', defaultValue: 'Columbia, South Carolina' },
+        { name: 'tagline', type: 'text', defaultValue: 'A celebration of film, theatre and creative storytelling.' },
+        { name: 'primaryButtonLabel', type: 'text', defaultValue: 'Get your passes', admin: { description: 'Links to the Tickets / passes link in Site Settings.' } },
+        { name: 'secondaryButtonLabel', type: 'text', defaultValue: 'View schedule' },
+        { name: 'secondaryButtonUrl', type: 'text', defaultValue: '/schedule' },
+      ],
+    },
+    {
+      name: 'categories',
+      type: 'array',
+      label: 'Category strip',
+      admin: { description: 'The row of icons under the hero. Leave empty for the default five.' },
+      fields: [
+        { name: 'label', type: 'text', required: true },
+        {
+          name: 'icon',
+          type: 'select',
+          defaultValue: 'film',
+          options: [
+            { label: 'Film clapper', value: 'film' },
+            { label: 'Theatre masks', value: 'theatre' },
+            { label: 'People', value: 'panels' },
+            { label: 'Graduation cap', value: 'workshops' },
+            { label: 'Trophy', value: 'competitions' },
+          ],
+        },
+        { name: 'url', type: 'text' },
+        { name: 'highlighted', type: 'checkbox', defaultValue: false, admin: { description: 'Show with a glowing outline.' } },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Featured guests',
+      fields: [
+        { name: 'guestsHeading', type: 'text', defaultValue: 'Featured Guests' },
+        { name: 'guestsText', type: 'text', defaultValue: 'Actors, producers, directors and industry leaders.' },
+        { name: 'guestsButtonLabel', type: 'text', defaultValue: 'Meet the guests' },
+        { name: 'featuredGuests', type: 'relationship', relationTo: 'guests', hasMany: true, maxRows: 3, admin: { description: 'Pick up to 3 guests, in order.' } },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Experience Columbia band',
+      fields: [
+        { name: 'columbiaImage', type: 'upload', relationTo: 'media', admin: { description: 'Leave empty to use the default skyline.' } },
+        { name: 'columbiaHeading', type: 'text', defaultValue: 'Experience Columbia' },
+        { name: 'columbiaText', type: 'text', defaultValue: 'Hotels, dining, and local attractions during the festival.' },
+        { name: 'columbiaButtonLabel', type: 'text', defaultValue: 'Explore Columbia' },
+        { name: 'columbiaButtonUrl', type: 'text', defaultValue: '/experience-columbia' },
+      ],
+    },
+  ],
+}

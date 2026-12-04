@@ -1007,6 +1007,7 @@ export interface SiteSetting {
     instagram?: string | null;
     facebook?: string | null;
     youtube?: string | null;
+    tiktok?: string | null;
     linkedin?: string | null;
   };
   updatedAt?: string | null;
@@ -1087,6 +1088,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         instagram?: T;
         facebook?: T;
         youtube?: T;
+        tiktok?: T;
         linkedin?: T;
       };
   updatedAt?: T;

@@ -2,6 +2,7 @@ import { Mail, MapPin, Phone } from 'lucide-react'
 import { getClient } from '../../../lib'
 import { ContactForm } from '../../../components/ContactForm'
 import { TOPICS } from '../../../collections/ContactMessages'
+import { WSO } from '../../../site-defaults'
 
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Contact – WSO TV & Film Festival' }
@@ -13,6 +14,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   try {
     s = await (await getClient()).findGlobal({ slug: 'site-settings' })
   } catch {}
+  const email = s?.contactEmail || WSO.email
+  const phone = s?.contactPhone || WSO.phone
   const intro =
     s?.contactIntro ||
     'Questions about the festival, sponsorship, volunteering or submissions? Send us a message and the WSO team will get back to you.'
@@ -32,12 +35,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <aside className="contact-info">
             <h2>WSO TV &amp; Film Festival</h2>
             <p className="ci-sub">Columbia, South Carolina</p>
-            {s?.contactEmail ? (
-              <a className="ci-row" href={`mailto:${s.contactEmail}`}><Mail />{s.contactEmail}</a>
-            ) : null}
-            {s?.contactPhone ? (
-              <a className="ci-row" href={`tel:${String(s.contactPhone).replace(/[^+\d]/g, '')}`}><Phone />{s.contactPhone}</a>
-            ) : null}
+            <a className="ci-row" href={`mailto:${email}`}><Mail />{email}</a>
+            <a className="ci-row" href={`tel:${String(phone).replace(/[^+\d]/g, '')}`}><Phone />{phone}</a>
             {s?.contactAddress ? (
               <div className="ci-row"><MapPin /><span style={{ whiteSpace: 'pre-line' }}>{s.contactAddress}</span></div>
             ) : null}

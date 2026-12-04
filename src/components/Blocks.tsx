@@ -64,6 +64,21 @@ export async function Blocks({ blocks }: { blocks?: any[] | null }) {
               </section>
             )
           }
+          case 'cardGrid':
+            return (
+              <section className="card-grid-block" key={b.id ?? i}>
+                {b.heading ? <h2>{b.heading}</h2> : null}
+                <div className="cards-grid">
+                  {(b.cards ?? []).map((c: any) => (
+                    <article className="card-item" key={c.id ?? c.title}>
+                      <h3>{c.title}</h3>
+                      {c.text ? <p>{c.text}</p> : null}
+                      {c.url && c.label ? <SmartLink href={c.url} className="btn btn-line btn-sm">{c.label}</SmartLink> : null}
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )
           case 'guestGrid':
             return <GuestGrid block={b} key={b.id ?? i} />
           case 'cta':

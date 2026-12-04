@@ -5,6 +5,7 @@ import * as migration_20261204_014441_sponsors_mono from './20261204_014441_spon
 import * as migration_20261204_014859_contact from './20261204_014859_contact';
 import * as migration_20261204_015220_passes from './20261204_015220_passes';
 import * as migration_20261204_015648_tiktok from './20261204_015648_tiktok';
+import * as migration_20261204_020005_starter_pages from './20261204_020005_starter_pages';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261204_015648_tiktok.up,
     down: migration_20261204_015648_tiktok.down,
-    name: '20261204_015648_tiktok'
+    name: '20261204_015648_tiktok',
+  },
+  {
+    up: migration_20261204_020005_starter_pages.up,
+    down: migration_20261204_020005_starter_pages.down,
+    name: '20261204_020005_starter_pages'
   },
 ];

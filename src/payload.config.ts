@@ -16,6 +16,7 @@ import { Passes } from './collections/Passes'
 import { ContactMessages } from './collections/ContactMessages'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
+import { seedDefaults } from './seed/defaults'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -35,6 +36,9 @@ export default buildConfig({
   globals: [HomePage, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
+  onInit: async (payload) => {
+    await seedDefaults(payload)
+  },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL },

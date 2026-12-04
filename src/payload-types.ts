@@ -212,6 +212,24 @@ export interface Page {
           }
         | {
             heading?: string | null;
+            cards?:
+              | {
+                  title: string;
+                  text?: string | null;
+                  label?: string | null;
+                  /**
+                   * Use /contact for a page on this site, or a full https:// address.
+                   */
+                  url?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cardGrid';
+          }
+        | {
+            heading?: string | null;
             /**
              * Leave empty to show every guest.
              */
@@ -642,6 +660,22 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        cardGrid?:
+          | T
+          | {
+              heading?: T;
+              cards?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    label?: T;
+                    url?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
         guestGrid?:
           | T
           | {
@@ -964,6 +998,7 @@ export interface SiteSetting {
    * Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.
    */
   passesNote?: string | null;
+  contentSeeded?: boolean | null;
   /**
    * The year shown on the Sponsors page. Change it each year to start a fresh sponsor list (old sponsors stay saved).
    */
@@ -1061,6 +1096,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
   passesIntro?: T;
   passesNote?: T;
+  contentSeeded?: T;
   festivalYear?: T;
   sponsorInquiryUrl?: T;
   contactEmail?: T;

@@ -1,0 +1,177 @@
+import type { Payload } from 'payload'
+import { doc, h2, p, ul } from './lexical'
+
+// Starter pages, adapted from the existing wsofestival.com site for the 2027 TV & Film festival.
+// They are created once, then belong to the staff: edit or delete them freely in the admin.
+const PAGES = [
+  {
+    slug: 'about',
+    title: 'About WSO',
+    intro:
+      'The WSO TV & Film Festival is a celebration of storytelling, creativity and opportunity, produced by WOW Studio One in downtown Columbia, South Carolina.',
+    sections: [
+      {
+        blockType: 'text',
+        content: doc(
+          h2('Welcome to the WSO TV & Film Festival'),
+          p(
+            'The WSO TV & Film Festival is a bold, four-day celebration of storytelling, creativity, and opportunity, bringing together filmmakers, television creators, actors, and creative visionaries from across South Carolina and beyond.',
+          ),
+          p(
+            'Produced by WOW Studio One, a leading force in theatre, television, and film, the festival transforms downtown Columbia into a vibrant hub for artists and audiences alike. Throughout the festival, attendees can experience film screenings, celebrity-led workshops, professional pitch competitions, live audition showcases, lunch-and-learn sessions, networking mixers, and the WSO Honors Awards Ceremony.',
+          ),
+          p(
+            'With producers, directors, actors, casting professionals, distributors, agents, media representatives, and major publications in attendance, the festival is far more than an event. It is a launchpad for emerging and established storytellers to connect, collaborate, and unlock new opportunities in film and television.',
+          ),
+        ),
+      },
+      {
+        blockType: 'text',
+        content: doc(
+          h2("Who it's for"),
+          ul([
+            'Artists ready to share their work',
+            'Industry professionals looking for fresh voices',
+            'Supporters of powerful storytelling',
+          ]),
+          p('Whether you are sharing your work or looking for it, this is where creativity meets opportunity. Join us and be part of the movement shaping the future of storytelling.'),
+        ),
+      },
+      {
+        blockType: 'text',
+        content: doc(
+          h2('Meet the team'),
+          ul([
+            'Tangie Beaty, Festival Director',
+            'Josetra Baxter, Marketing & PR Director',
+            'Tamara Finkbeiner, Visual Communications Director',
+            'Donna Johnson, Sponsorship & Technical Experience Director',
+            'Arischa Conner, Programming Lead',
+            'Tanisha Brown, Operations Lead',
+            'Queen Hall, Administrative Director',
+            'Knakea Robinson Macon, Administrative Assistant',
+          ]),
+        ),
+      },
+      {
+        blockType: 'cta',
+        heading: 'Learn more about WOW Studio One',
+        text: 'The festival is produced by WOW Studio One, a leading force in theatre, television, and film.',
+        label: 'Visit WOW Studio One',
+        url: 'https://www.wowstudioone.com/aboutus',
+      },
+    ],
+  },
+  {
+    slug: 'experience-columbia',
+    title: 'Experience Columbia',
+    intro: 'Hotels, dining, and local attractions during the festival.',
+    sections: [
+      {
+        blockType: 'text',
+        content: doc(
+          h2('Welcome to Columbia, SC!'),
+          p(
+            'This vibrant city is brimming with exciting sights, sounds, and activities for everyone to enjoy. Use this guide to plan where to stay and what to explore while you are in town for the festival.',
+          ),
+          h2('Where to stay'),
+          p(
+            'Official festival host hotels and a discounted festival room rate will be announced here soon. Check back for booking links, or get in touch with any questions about travel and lodging.',
+          ),
+          h2('Festival venues'),
+          p(
+            'Screenings, workshops and events take place at venues around downtown Columbia. Venues and times are listed on the Schedule page as they are confirmed.',
+          ),
+        ),
+      },
+      {
+        blockType: 'cta',
+        heading: 'Ready to plan your visit?',
+        text: "See what's happening and get your pass.",
+        label: 'View schedule',
+        url: '/schedule',
+      },
+    ],
+  },
+  {
+    slug: 'get-involved',
+    title: 'Get Involved',
+    intro: "Don't just watch the magic. Create it!",
+    sections: [
+      {
+        blockType: 'text',
+        content: doc(
+          p(
+            'The WSO TV & Film Festival is a celebration built by a passionate community, and we want you on the team! This is your chance to directly empower the next generation of storytellers and make sure groundbreaking films and performances shine.',
+          ),
+          p('Find the role that matches your passion: sponsor, become a strategic partner, volunteer your skills, or make a powerful donation. Together, we will deliver an unforgettable festival.'),
+        ),
+      },
+      {
+        blockType: 'cardGrid',
+        heading: 'Find your role',
+        cards: [
+          {
+            title: 'Become a sponsor or partner',
+            text: 'Partnering with WOW Studio One means aligning your brand with innovation, inspiration, and impact. Sponsors gain premium visibility and meaningful engagement with artists, influencers, and attendees through events, media coverage, and marketing campaigns. Partner with purpose. Sponsor the story.',
+            label: 'Become a sponsor',
+            url: '/contact?topic=sponsorship',
+          },
+          {
+            title: 'Become a volunteer',
+            text: 'From guest check-ins and red carpet events to assisting with workshops, screenings, and networking mixers, volunteers create a welcoming, high-energy experience for artists and audiences. Gain behind-the-scenes experience and help bring one of South Carolina’s most inspiring arts events to life.',
+            label: 'Volunteer with us',
+            url: '/contact?topic=volunteer',
+          },
+          {
+            title: 'Join the Industry Directory',
+            text: 'Connecting Columbia’s creative professionals in theater, film, and production. Filmmakers, authors, nonprofits, small businesses, schools, and event and media services can be listed in the official festival program and website and connect with industry professionals and attendees.',
+            label: 'Join the directory',
+            url: '/contact?topic=general',
+          },
+          {
+            title: 'Submit your film',
+            text: 'Have a film or television project? Submit it for consideration through FilmFreeway.',
+            label: 'Submit on FilmFreeway',
+            url: 'https://filmfreeway.com/WSOFestival',
+          },
+          {
+            title: 'Make a donation',
+            text: 'Support the next generation of storytellers and help us deliver an unforgettable festival with a donation.',
+            label: 'Donate today',
+            url: 'https://www.paypal.com/donate/?hosted_button_id=8JY5CZSWZBYPC',
+          },
+        ],
+      },
+      {
+        blockType: 'cta',
+        heading: 'Want more information first?',
+        text: "Email us and let's talk.",
+        label: 'Contact us',
+        url: '/contact',
+      },
+    ],
+  },
+]
+
+/** Creates the starter pages once. Safe to run on every start: it does nothing after the first successful run. */
+export async function seedDefaults(payload: Payload) {
+  try {
+    const settings: any = await payload.findGlobal({ slug: 'site-settings' })
+    if (settings?.contentSeeded) return
+    for (const page of PAGES) {
+      const existing = await payload.find({ collection: 'pages', where: { slug: { equals: page.slug } }, limit: 1 })
+      if (existing.docs.length) continue
+      await payload.create({
+        collection: 'pages',
+        data: { ...page, _status: 'published' } as any,
+        draft: false,
+      })
+    }
+    await payload.updateGlobal({ slug: 'site-settings', data: { contentSeeded: true } as any })
+    payload.logger.info('Starter pages created (About, Experience Columbia, Get Involved).')
+  } catch (err) {
+    // Tables may not exist yet (e.g. while migrations are running). The next start tries again.
+    payload.logger.warn('Starter pages were not created this time; will retry on the next start.')
+  }
+}

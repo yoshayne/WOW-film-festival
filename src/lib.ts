@@ -28,10 +28,10 @@ export const DEFAULT_NAV = [
   { label: 'Passes', url: '/passes' },
   {
     label: 'Get Involved',
-    url: '',
+    url: '/get-involved',
     children: [
-      { label: 'Volunteer', url: '/volunteer' },
       { label: 'Sponsors', url: '/sponsors' },
+      { label: 'Volunteer', url: '/contact?topic=volunteer' },
     ],
   },
   { label: 'Contact', url: '/contact' },

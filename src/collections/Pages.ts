@@ -75,6 +75,25 @@ const CtaBlock: Block = {
   ],
 }
 
+const CardGridBlock: Block = {
+  slug: 'cardGrid',
+  labels: { singular: 'Card grid', plural: 'Card grids' },
+  fields: [
+    { name: 'heading', type: 'text' },
+    {
+      name: 'cards',
+      type: 'array',
+      minRows: 1,
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'text', type: 'textarea' },
+        { name: 'label', type: 'text', label: 'Button text' },
+        { name: 'url', type: 'text', label: 'Button link', admin: { description: 'Use /contact for a page on this site, or a full https:// address.' } },
+      ],
+    },
+  ],
+}
+
 export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: {
@@ -105,7 +124,7 @@ export const Pages: CollectionConfig = {
     {
       name: 'sections',
       type: 'blocks',
-      blocks: [TextBlock, ImageBlock, ImageTextBlock, GuestGridBlock, CtaBlock],
+      blocks: [TextBlock, ImageBlock, ImageTextBlock, CardGridBlock, GuestGridBlock, CtaBlock],
     },
   ],
 }

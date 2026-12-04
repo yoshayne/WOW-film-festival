@@ -39,7 +39,7 @@ export const Events: CollectionConfig = {
     { name: 'description', type: 'textarea' },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'guests', type: 'relationship', relationTo: 'guests', hasMany: true, admin: { description: 'Optional: guests taking part.' } },
-    { name: 'year', type: 'number', defaultValue: 2026, admin: { position: 'sidebar' } },
+    { name: 'year', type: 'number', defaultValue: 2027, admin: { position: 'sidebar' } },
     { name: 'published', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar', description: 'Untick to hide from the website.' } },
   ],
 }

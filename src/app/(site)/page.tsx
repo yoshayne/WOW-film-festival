@@ -41,10 +41,10 @@ export default async function Home() {
               <img className="mark" src="/brand/wso-mark.webp" alt="WSO" />
               <h1 className="eyebrow">{v(h.eyebrow, 'TV & Film')}</h1>
               <div className="festival-word">{v(h.festivalWord, 'Festival')}</div>
-              <div className="cityyear">{v(h.cityYear, 'Columbia, SC 2026')}</div>
+              <div className="cityyear">{v(h.cityYear, 'Columbia, SC 2027')}</div>
             </div>
             <div className="dateblock">
-              <p className="dates">{v(h.dates, 'Apr 30 – May 02, 2026')}</p>
+              <p className="dates">{v(h.dates, 'Apr 22 – 25, 2027')}</p>
               <p className="location">{v(h.location, 'Columbia, South Carolina')}</p>
             </div>
             <p className="tagline">{v(h.tagline, 'A celebration of film, theatre and creative storytelling.')}</p>

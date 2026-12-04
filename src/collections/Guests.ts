@@ -17,7 +17,7 @@ export const Guests: CollectionConfig = {
     { name: 'title', type: 'text', label: 'Role / title', admin: { description: 'e.g. Director, Actor, Producer' } },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     { name: 'bio', type: 'richText' },
-    { name: 'year', type: 'number', defaultValue: 2026, admin: { description: 'Festival year this guest appears in.' } },
+    { name: 'year', type: 'number', defaultValue: 2027, admin: { description: 'Festival year this guest appears in.' } },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Show on the home page (also pick them in Home Page → Featured guests).' } },
     {
       name: 'slug',

@@ -127,9 +127,9 @@ const PAGES = [
             url: '/contact?topic=volunteer',
           },
           {
-            title: 'Join the Industry Directory',
-            text: 'Connecting Columbia’s creative professionals in film, television, and production. Filmmakers, authors, nonprofits, small businesses, schools, and event and media services can be listed in the official festival program and website and connect with industry professionals and attendees.',
-            label: 'Join the directory',
+            title: 'Join THE CALL',
+            text: 'Stay in the loop. Join the free THE CALL Newsletter for updates from WOW Studio One, festival news, and upcoming events.\n\nGet listed. Become a Network Member to share your work, search for collaborators, and sign up for project alerts. Choose Featured Member for an expanded profile that’s easier for producers and casting directors to find.\n\nFind your cast or crew. Join as a Producer Member to share approved opportunities with the network. Choose Featured Producer if you post regularly and want a quarterly spotlight for your company or project.',
+            label: 'Join THE CALL',
             url: '/contact?topic=general',
           },
           {
@@ -275,5 +275,23 @@ export async function linkMonologueSignup(payload: Payload) {
     if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
   } catch {
     // Nothing to update.
+  }
+}
+
+/** Replaces the old "Industry Directory" card with the THE CALL network card (only if the old card is still there). */
+export async function replaceDirectoryCard(payload: Payload) {
+  try {
+    const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'get-involved' } }, limit: 1, depth: 0 })).docs[0]
+    if (!page) return
+    const fresh = (PAGES.find((x) => x.slug === 'get-involved')!.sections as any[])
+      .find((b) => b.blockType === 'cardGrid').cards.find((c: any) => c.title === 'Join THE CALL')
+    let changed = false
+    const sections = (page.sections ?? []).map((b: any) => {
+      if (b.blockType !== 'cardGrid') return b
+      return { ...b, cards: (b.cards ?? []).map((c: any) => (c.title === 'Join the Industry Directory' ? ((changed = true), fresh) : c)) }
+    })
+    if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+  } catch {
+    // Nothing to replace.
   }
 }

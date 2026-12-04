@@ -43,7 +43,7 @@ export const HomePage: GlobalConfig = {
             { label: 'Trophy', value: 'competitions' },
           ],
         },
-        { name: 'url', type: 'text' },
+        { name: 'url', type: 'text', admin: { description: 'Optional. Leave empty to open the Schedule filtered to this category.' } },
         { name: 'highlighted', type: 'checkbox', defaultValue: false, admin: { description: 'Show with a glowing outline.' } },
       ],
     },

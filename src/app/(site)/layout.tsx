@@ -20,7 +20,16 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   } catch {}
   const nav = settings?.navLinks?.length ? settings.navLinks : DEFAULT_NAV
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Scales the whole page up on large screens so the layout grows with the window */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){function f(){var w=document.documentElement.clientWidth;var z=w>1200?Math.min(w/1200,2.4):1;document.documentElement.style.setProperty('--z',z)}f();addEventListener('resize',f)})()",
+          }}
+        />
+      </head>
       <body style={{ margin: 0, background: '#02070b' }}>
         <div className="site">
           <Header items={nav} />

@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    events: Event;
     guests: Guest;
     media: Media;
     users: User;
@@ -79,6 +80,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
     guests: GuestsSelect<false> | GuestsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -323,6 +325,36 @@ export interface Guest {
   createdAt: string;
 }
 /**
+ * Screenings, panels, workshops and more. They appear on the Schedule page, sorted by date and time.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  title: string;
+  category: 'film' | 'theatre' | 'panels' | 'workshops' | 'competitions';
+  startAt: string;
+  endAt?: string | null;
+  /**
+   * Venue and room, e.g. "Columbia Museum of Art – Main Hall".
+   */
+  location?: string | null;
+  description?: string | null;
+  image?: (number | null) | Media;
+  /**
+   * Optional: guests taking part.
+   */
+  guests?: (number | Guest)[] | null;
+  year?: number | null;
+  /**
+   * Untick to hide from the website.
+   */
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -377,6 +409,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
       } | null)
     | ({
         relationTo: 'guests';
@@ -493,6 +529,24 @@ export interface PagesSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  startAt?: T;
+  endAt?: T;
+  location?: T;
+  description?: T;
+  image?: T;
+  guests?: T;
+  year?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -657,6 +711,9 @@ export interface HomePage {
     | {
         label: string;
         icon?: ('film' | 'theatre' | 'panels' | 'workshops' | 'competitions') | null;
+        /**
+         * Optional. Leave empty to open the Schedule filtered to this category.
+         */
         url?: string | null;
         /**
          * Show with a glowing outline.

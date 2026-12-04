@@ -85,8 +85,9 @@ const CardGridBlock: Block = {
       type: 'array',
       minRows: 1,
       fields: [
+        { name: 'tag', type: 'text', admin: { description: 'Optional small label above the title, e.g. Competitions.' } },
         { name: 'title', type: 'text', required: true },
-        { name: 'text', type: 'textarea' },
+        { name: 'text', type: 'textarea', admin: { description: 'Press Enter twice for a new paragraph.' } },
         { name: 'label', type: 'text', label: 'Button text' },
         { name: 'url', type: 'text', label: 'Button link', admin: { description: 'Use /contact for a page on this site, or a full https:// address.' } },
       ],

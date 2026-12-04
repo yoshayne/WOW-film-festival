@@ -71,6 +71,7 @@ export async function Blocks({ blocks }: { blocks?: any[] | null }) {
                 <div className="cards-grid">
                   {(b.cards ?? []).map((c: any) => (
                     <article className="card-item" key={c.id ?? c.title}>
+                      {c.tag ? <span className="card-tag">{c.tag}</span> : null}
                       <h3>{c.title}</h3>
                       {c.text ? <p>{c.text}</p> : null}
                       {c.url && c.label ? <SmartLink href={c.url} className="btn btn-line btn-sm">{c.label}</SmartLink> : null}

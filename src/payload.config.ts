@@ -17,7 +17,7 @@ import { Passes } from './collections/Passes'
 import { ContactMessages } from './collections/ContactMessages'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
-import { removeTheatreDefaults, seedDefaults, updateTeamList } from './seed/defaults'
+import { removeTheatreDefaults, seedDefaults, updateTeamList, addMonologueSlamCard } from './seed/defaults'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -77,6 +77,7 @@ export default buildConfig({
     await seedDefaults(payload)
     await removeTheatreDefaults(payload)
     await updateTeamList(payload)
+    await addMonologueSlamCard(payload)
   },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

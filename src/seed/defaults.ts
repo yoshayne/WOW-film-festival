@@ -139,6 +139,13 @@ const PAGES = [
             url: 'https://filmfreeway.com/WSOFestival',
           },
           {
+            tag: 'Competitions',
+            title: 'The Monologue Slam',
+            text: 'Actors, bring us the monologue that shows what you can do. Give us three minutes that make us lean in, laugh out loud, or sit a little longer with what you just said.\n\nSubmit a short self-tape, headshot, and acting résumé or brief bio for a chance to compete live in Columbia, South Carolina. Selected actors will perform before a panel of industry professionals and a festival audience. Comedy and drama are welcome.\n\nThe grand prize winner will receive $200 cash and a private 15-minute career conversation with a participating casting director. The top three performers will be recognized at The Awards, the festival’s Saturday evening gala.',
+            label: 'Ask about the Monologue Slam',
+            url: '/contact?topic=general',
+          },
+          {
             title: 'Make a donation',
             text: 'Support the next generation of storytellers and help us deliver an unforgettable festival with a donation.',
             label: 'Donate today',
@@ -217,5 +224,31 @@ export async function updateTeamList(payload: Payload) {
     payload.logger.info('About page team list updated.')
   } catch {
     // Nothing to update.
+  }
+}
+
+/** Adds the Monologue Slam card to Get Involved on sites that already have that page. Runs once (staff can delete it afterwards). */
+export async function addMonologueSlamCard(payload: Payload) {
+  try {
+    const settings: any = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const applied: string = settings?.appliedPatches || ''
+    if (applied.includes('monologue-slam')) return
+    const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'get-involved' } }, limit: 1, depth: 0 })).docs[0]
+    const card = (PAGES.find((x) => x.slug === 'get-involved')!.sections as any[])
+      .find((b) => b.blockType === 'cardGrid').cards.find((c: any) => c.title === 'The Monologue Slam')
+    if (page) {
+      const sections = (page.sections ?? []).map((b: any) => {
+        if (b.blockType !== 'cardGrid' || (b.cards ?? []).some((c: any) => c.title === card.title)) return b
+        const cards = [...(b.cards ?? [])]
+        const at = cards.findIndex((c: any) => c.title === 'Make a donation')
+        cards.splice(at >= 0 ? at : cards.length, 0, card)
+        return { ...b, cards }
+      })
+      await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+    }
+    await payload.updateGlobal({ slug: 'site-settings', data: { appliedPatches: `${applied} monologue-slam`.trim() } as any })
+    payload.logger.info('Monologue Slam card added to Get Involved.')
+  } catch {
+    // Nothing to add yet.
   }
 }

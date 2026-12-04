@@ -214,7 +214,14 @@ export interface Page {
             heading?: string | null;
             cards?:
               | {
+                  /**
+                   * Optional small label above the title, e.g. Competitions.
+                   */
+                  tag?: string | null;
                   title: string;
+                  /**
+                   * Press Enter twice for a new paragraph.
+                   */
                   text?: string | null;
                   label?: string | null;
                   /**
@@ -667,6 +674,7 @@ export interface PagesSelect<T extends boolean = true> {
               cards?:
                 | T
                 | {
+                    tag?: T;
                     title?: T;
                     text?: T;
                     label?: T;
@@ -998,6 +1006,7 @@ export interface SiteSetting {
    * Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.
    */
   passesNote?: string | null;
+  appliedPatches?: string | null;
   contentSeeded?: boolean | null;
   /**
    * The year shown on the Sponsors page. Change it each year to start a fresh sponsor list (old sponsors stay saved).
@@ -1096,6 +1105,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
   passesIntro?: T;
   passesNote?: T;
+  appliedPatches?: T;
   contentSeeded?: T;
   festivalYear?: T;
   sponsorInquiryUrl?: T;

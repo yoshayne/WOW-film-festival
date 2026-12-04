@@ -21,6 +21,7 @@ export const SiteSettings: GlobalConfig = {
         { name: 'passesNote', type: 'textarea', admin: { description: 'Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.' } },
       ],
     },
+    { name: 'appliedPatches', type: 'text', admin: { hidden: true } },
     { name: 'contentSeeded', type: 'checkbox', defaultValue: false, admin: { hidden: true } },
     {
       name: 'festivalYear',

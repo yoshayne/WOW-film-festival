@@ -16,7 +16,9 @@ import { SiteSettings } from './globals/SiteSettings'
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // Images go to the Railway Bucket when its variables are set; otherwise to ./media (local dev).
-const useBucket = Boolean(process.env.BUCKET_NAME && process.env.BUCKET_ENDPOINT)
+const bucketEndpoint = process.env.BUCKET_URL || process.env.BUCKET_ENDPOINT
+const bucketRegion = process.env.BUCKET_REGION || process.env.BUCKET__REGION || 'auto'
+const useBucket = Boolean(process.env.BUCKET_NAME && bucketEndpoint)
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || undefined,
@@ -41,8 +43,8 @@ export default buildConfig({
       collections: { media: true },
       bucket: process.env.BUCKET_NAME || '',
       config: {
-        endpoint: process.env.BUCKET_ENDPOINT,
-        region: process.env.BUCKET_REGION || 'auto',
+        endpoint: bucketEndpoint,
+        region: bucketRegion,
         forcePathStyle: true,
         credentials: {
           accessKeyId: process.env.BUCKET_ACCESS_KEY_ID || '',

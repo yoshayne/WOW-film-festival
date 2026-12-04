@@ -35,7 +35,7 @@ After creating a page, add it to the menu in **Site Settings -> Menu**.
    - `DATABASE_URL` = reference the Postgres service's connection URL
    - `PAYLOAD_SECRET` = a long random string (keep it private, never change it later)
    - `NEXT_PUBLIC_SERVER_URL` = the public URL of the site (e.g. `https://your-site.up.railway.app`)
-   - `BUCKET_NAME`, `BUCKET_ENDPOINT`, `BUCKET_ACCESS_KEY_ID`, `BUCKET_SECRET_ACCESS_KEY`, `BUCKET_REGION` = from the Bucket's credentials tab
+   - Bucket variables: on the Bucket's **Credentials** tab click **Add to Service**, pick the web service and the style *AWS SDK (Generic)*, and keep the default names (`BUCKET_URL`, `BUCKET_NAME`, `BUCKET_REGION`, `BUCKET_ACCESS_KEY_ID`, `BUCKET_SECRET_ACCESS_KEY`)
 5. Set the service's **Build command** to `npm run build` and **Start command** to `npm run start`
    (the start command applies database updates automatically before launching).
 6. Open `/admin` on the live site and create the first user. That user becomes the owner account.

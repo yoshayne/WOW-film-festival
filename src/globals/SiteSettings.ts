@@ -21,6 +21,14 @@ export const SiteSettings: GlobalConfig = {
         { name: 'passesNote', type: 'textarea', admin: { description: 'Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.' } },
       ],
     },
+    {
+      type: 'collapsible',
+      label: 'Monologue Slam',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'monologueOpen', type: 'checkbox', label: 'Signups are open', defaultValue: true, admin: { description: 'Untick to close signups. The page then says entries are closed.' } },
+      ],
+    },
     { name: 'appliedPatches', type: 'text', admin: { hidden: true } },
     { name: 'contentSeeded', type: 'checkbox', defaultValue: false, admin: { hidden: true } },
     {

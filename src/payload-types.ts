@@ -73,6 +73,7 @@ export interface Config {
     guests: Guest;
     sponsors: Sponsor;
     'contact-messages': ContactMessage;
+    'monologue-entries': MonologueEntry;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -88,6 +89,7 @@ export interface Config {
     guests: GuestsSelect<false> | GuestsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
+    'monologue-entries': MonologueEntriesSelect<false> | MonologueEntriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -503,6 +505,34 @@ export interface ContactMessage {
   createdAt: string;
 }
 /**
+ * Signups from the Monologue Slam page. Open the links to watch the self-tape and see the headshot and résumé. Change the status as you review.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "monologue-entries".
+ */
+export interface MonologueEntry {
+  id: number;
+  name: string;
+  email: string;
+  phone?: string | null;
+  city?: string | null;
+  genre?: ('comedy' | 'drama' | 'either') | null;
+  /**
+   * Click to open and watch.
+   */
+  tapeUrl: string;
+  headshotUrl: string;
+  resumeUrl?: string | null;
+  bio?: string | null;
+  status?: ('new' | 'shortlisted' | 'selected' | 'declined') | null;
+  /**
+   * Only staff can see this.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -577,6 +607,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'contact-messages';
         value: number | ContactMessage;
+      } | null)
+    | ({
+        relationTo: 'monologue-entries';
+        value: number | MonologueEntry;
       } | null)
     | ({
         relationTo: 'media';
@@ -797,6 +831,25 @@ export interface ContactMessagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "monologue-entries_select".
+ */
+export interface MonologueEntriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  phone?: T;
+  city?: T;
+  genre?: T;
+  tapeUrl?: T;
+  headshotUrl?: T;
+  resumeUrl?: T;
+  bio?: T;
+  status?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1006,6 +1059,10 @@ export interface SiteSetting {
    * Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.
    */
   passesNote?: string | null;
+  /**
+   * Untick to close signups. The page then says entries are closed.
+   */
+  monologueOpen?: boolean | null;
   appliedPatches?: string | null;
   contentSeeded?: boolean | null;
   /**
@@ -1105,6 +1162,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
   passesIntro?: T;
   passesNote?: T;
+  monologueOpen?: T;
   appliedPatches?: T;
   contentSeeded?: T;
   festivalYear?: T;

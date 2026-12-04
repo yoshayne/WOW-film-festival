@@ -142,8 +142,8 @@ const PAGES = [
             tag: 'Competitions',
             title: 'The Monologue Slam',
             text: 'Actors, bring us the monologue that shows what you can do. Give us three minutes that make us lean in, laugh out loud, or sit a little longer with what you just said.\n\nSubmit a short self-tape, headshot, and acting résumé or brief bio for a chance to compete live in Columbia, South Carolina. Selected actors will perform before a panel of industry professionals and a festival audience. Comedy and drama are welcome.\n\nThe grand prize winner will receive $200 cash and a private 15-minute career conversation with a participating casting director. The top three performers will be recognized at The Awards, the festival’s Saturday evening gala.',
-            label: 'Ask about the Monologue Slam',
-            url: '/contact?topic=general',
+            label: 'Sign up for the Monologue Slam',
+            url: '/monologue-slam',
           },
           {
             title: 'Make a donation',
@@ -250,5 +250,30 @@ export async function addMonologueSlamCard(payload: Payload) {
     payload.logger.info('Monologue Slam card added to Get Involved.')
   } catch {
     // Nothing to add yet.
+  }
+}
+
+/** Points the existing Monologue Slam card at the new signup page (only if it still has the old Contact link). */
+export async function linkMonologueSignup(payload: Payload) {
+  try {
+    const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'get-involved' } }, limit: 1, depth: 0 })).docs[0]
+    if (!page) return
+    let changed = false
+    const sections = (page.sections ?? []).map((b: any) => {
+      if (b.blockType !== 'cardGrid') return b
+      return {
+        ...b,
+        cards: (b.cards ?? []).map((c: any) => {
+          if (c.title === 'The Monologue Slam' && c.url === '/contact?topic=general') {
+            changed = true
+            return { ...c, label: 'Sign up for the Monologue Slam', url: '/monologue-slam' }
+          }
+          return c
+        }),
+      }
+    })
+    if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+  } catch {
+    // Nothing to update.
   }
 }

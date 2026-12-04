@@ -378,3 +378,4 @@ a.ci-row:hover { color: var(--cyan); }
 @media (max-width: 760px) { .cards-grid { grid-template-columns: 1fr; } .card-grid-block h2 { font-size: 30px; } }
 
 .card-item .btn { max-width: 100%; white-space: normal; }
+.field small { color: #9fb6bd; font-size: 15px; line-height: 1.4; }

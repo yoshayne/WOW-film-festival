@@ -53,6 +53,7 @@ export default async function Home() {
         <div className="hero-top" style={{ backgroundImage: `url(${heroBg})` }}>
           <div className="wrap hero-inner">
             <div className="hero-col">
+            <div className="hero-text">
             <div className="lockup">
               <img className="mark" src="/brand/wso-mark.webp" alt="WSO" />
               <h1 className="eyebrow">{v(h.eyebrow, 'TV & Film')}</h1>
@@ -64,6 +65,7 @@ export default async function Home() {
               <p className="location">{v(h.location, 'Columbia, South Carolina')}</p>
             </div>
             <p className="tagline">{v(h.tagline, 'A celebration of film, television and creative storytelling.')}</p>
+            </div>
             <div className="hero-cta">
               <SmartLink href={ticketUrl} className="btn btn-fill"><Ticket />{v(h.primaryButtonLabel, 'Get your passes')}</SmartLink>
               <SmartLink href={v(h.secondaryButtonUrl, '/schedule')} className="btn btn-line"><CalendarDays />{v(h.secondaryButtonLabel, 'View schedule')}</SmartLink>

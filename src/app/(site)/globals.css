@@ -65,6 +65,7 @@
 .hero-top { position: absolute; inset: 0; background-color: #02070b; background-size: cover; background-position: 72% 32%; }
 .hero-top::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,7,11,.45) 0%, rgba(2,7,11,.2) 35%, rgba(2,7,11,0) 55%); pointer-events: none; }
 .hero-inner { position: relative; padding-top: 14px; }
+.hero-text { display: contents; }
 .hero-col { width: 578px; max-width: 100%; text-align: center; }
 .lockup { width: 414px; max-width: 100%; text-align: center; margin: 0 auto; }
 .lockup .mark { width: 356px; max-width: 100%; margin: 0 auto; }
@@ -191,16 +192,17 @@
   .hero-top { height: auto; min-height: 58vw; padding-bottom: 4vw; background-size: auto 100%; background-position: 78% top; background-repeat: no-repeat; }
   .hero-top::before { background: linear-gradient(90deg, rgba(2,7,11,.92) 0%, rgba(2,7,11,.6) 48%, rgba(2,7,11,0) 70%); }
   .hero-inner { padding-top: calc(var(--u) * 12); }
-  .hero-col { width: auto; text-align: left; }
+  .hero-col { width: auto; text-align: center; }
+  .hero-text { display: block; width: 43vw; }
   .lockup { width: 43vw; margin: 0; }
   .lockup .mark { width: 100%; }
   .eyebrow { font-size: calc(var(--u) * 46); margin-top: calc(var(--u) * 2); }
   .festival-word { font-size: calc(var(--u) * 26); margin-top: 0; }
   .cityyear { font-size: calc(var(--u) * 15.3); margin-top: calc(var(--u) * 6); }
-  .dateblock { display: inline-block; margin: calc(var(--u) * 2) 0 0 0; }
+  .dateblock { display: block; margin: calc(var(--u) * 2) 0 0 0; }
   .dates { font-size: calc(var(--u) * 38.8); white-space: nowrap; }
   .location { font-size: calc(var(--u) * 16); margin-top: calc(var(--u) * 8); }
-  .tagline { font-size: 3.3vw; line-height: 1.12; max-width: 52vw; margin: 2.4vw 0 0 0; text-align: left; }
+  .tagline { font-size: 3.3vw; line-height: 1.12; max-width: 43vw; margin: 2.4vw auto 0; text-align: center; }
   .hero-cta { flex-wrap: nowrap; gap: 3vw; margin: 3vw 0 0; justify-content: flex-start; }
   .hero-cta .btn { flex: 1 1 0; min-width: 0 !important; width: auto; height: 11.5vw; max-height: 52px; padding: 0 2vw; font-size: 3vw; gap: 1.6vw; }
   .hero-cta .btn svg { width: 5.2vw; height: 5.2vw; max-width: 24px; max-height: 24px; flex: none; }

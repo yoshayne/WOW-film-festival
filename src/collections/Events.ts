@@ -3,7 +3,6 @@ import { isLoggedIn } from '../access'
 
 export const CATEGORY_OPTIONS = [
   { label: 'Film Screenings', value: 'film' },
-  { label: 'Theatre', value: 'theatre' },
   { label: 'Panels', value: 'panels' },
   { label: 'Workshops', value: 'workshops' },
   { label: 'Competitions', value: 'competitions' },

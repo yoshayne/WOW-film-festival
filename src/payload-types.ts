@@ -365,7 +365,7 @@ export interface Guest {
 export interface Event {
   id: number;
   title: string;
-  category: 'film' | 'theatre' | 'panels' | 'workshops' | 'competitions';
+  category: 'film' | 'panels' | 'workshops' | 'competitions';
   startAt: string;
   endAt?: string | null;
   /**
@@ -939,12 +939,12 @@ export interface HomePage {
   secondaryButtonLabel?: string | null;
   secondaryButtonUrl?: string | null;
   /**
-   * The row of icons under the hero. Leave empty for the default five.
+   * The row of icons under the hero. Leave empty for the default four.
    */
   categories?:
     | {
         label: string;
-        icon?: ('film' | 'theatre' | 'panels' | 'workshops' | 'competitions') | null;
+        icon?: ('film' | 'panels' | 'workshops' | 'competitions') | null;
         /**
          * Optional. Leave empty to open the Schedule filtered to this category.
          */

@@ -7,7 +7,6 @@ export const metadata = { title: 'Schedule – WSO TV & Film Festival' }
 const FILTERS = [
   { key: 'all', label: 'All' },
   { key: 'film', label: 'Film Screenings' },
-  { key: 'theatre', label: 'Theatre' },
   { key: 'panels', label: 'Panels' },
   { key: 'workshops', label: 'Workshops' },
   { key: 'competitions', label: 'Competitions' },

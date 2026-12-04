@@ -26,7 +26,7 @@ export function Footer({ tagline, social }: { tagline?: string | null; social?: 
         <div className="ftr-left">
           <img src="/brand/wso-mark.webp" alt="WSO" />
           <span className="ftr-div" />
-          <div className="ftr-tag">{tagline || 'A creative community\nfor film, theatre and culture'}</div>
+          <div className="ftr-tag">{tagline || 'A creative community\nfor film and television'}</div>
         </div>
         <div className="social">
           {links.map(({ k, href }) => (

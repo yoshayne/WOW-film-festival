@@ -18,7 +18,7 @@ const PAGES = [
             'The WSO TV & Film Festival is a bold, four-day celebration of storytelling, creativity, and opportunity, bringing together filmmakers, television creators, actors, and creative visionaries from across South Carolina and beyond.',
           ),
           p(
-            'Produced by WOW Studio One, a leading force in theatre, television, and film, the festival transforms downtown Columbia into a vibrant hub for artists and audiences alike. Throughout the festival, attendees can experience film screenings, celebrity-led workshops, professional pitch competitions, live audition showcases, lunch-and-learn sessions, networking mixers, and the WSO Honors Awards Ceremony.',
+            'Produced by WOW Studio One, a leading force in television and film, the festival transforms downtown Columbia into a vibrant hub for artists and audiences alike. Throughout the festival, attendees can experience film screenings, celebrity-led workshops, professional pitch competitions, live audition showcases, lunch-and-learn sessions, networking mixers, and the WSO Honors Awards Ceremony.',
           ),
           p(
             'With producers, directors, actors, casting professionals, distributors, agents, media representatives, and major publications in attendance, the festival is far more than an event. It is a launchpad for emerging and established storytellers to connect, collaborate, and unlock new opportunities in film and television.',
@@ -56,7 +56,7 @@ const PAGES = [
       {
         blockType: 'cta',
         heading: 'Learn more about WOW Studio One',
-        text: 'The festival is produced by WOW Studio One, a leading force in theatre, television, and film.',
+        text: 'The festival is produced by WOW Studio One, a leading force in television and film.',
         label: 'Visit WOW Studio One',
         url: 'https://www.wowstudioone.com/aboutus',
       },
@@ -125,7 +125,7 @@ const PAGES = [
           },
           {
             title: 'Join the Industry Directory',
-            text: 'Connecting Columbia’s creative professionals in theater, film, and production. Filmmakers, authors, nonprofits, small businesses, schools, and event and media services can be listed in the official festival program and website and connect with industry professionals and attendees.',
+            text: 'Connecting Columbia’s creative professionals in film, television, and production. Filmmakers, authors, nonprofits, small businesses, schools, and event and media services can be listed in the official festival program and website and connect with industry professionals and attendees.',
             label: 'Join the directory',
             url: '/contact?topic=general',
           },
@@ -173,5 +173,28 @@ export async function seedDefaults(payload: Payload) {
   } catch (err) {
     // Tables may not exist yet (e.g. while migrations are running). The next start tries again.
     payload.logger.warn('Starter pages were not created this time; will retry on the next start.')
+  }
+}
+
+/** One-time tidy-up for sites that already saved the old wording: drops theatre from the stored defaults. Only touches values still equal to the old defaults. */
+export async function removeTheatreDefaults(payload: Payload) {
+  try {
+    const home: any = await payload.findGlobal({ slug: 'home-page', depth: 0 })
+    const homeData: any = {}
+    if (home?.tagline === 'A celebration of film, theatre and creative storytelling.')
+      homeData.tagline = 'A celebration of film, television and creative storytelling.'
+    const cats: any[] = home?.categories ?? []
+    if (cats.some((c) => c.icon === 'theatre')) {
+      const kept = cats.filter((c) => c.icon !== 'theatre').map(({ id, ...c }) => c)
+      if (kept.length && !kept.some((c) => c.highlighted)) kept[0].highlighted = true
+      homeData.categories = kept
+    }
+    if (Object.keys(homeData).length) await payload.updateGlobal({ slug: 'home-page', data: homeData })
+
+    const settings: any = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    if (typeof settings?.footerTagline === 'string' && settings.footerTagline.replace(/\s+/g, ' ') === 'A creative community for film, theatre and culture')
+      await payload.updateGlobal({ slug: 'site-settings', data: { footerTagline: 'A creative community\nfor film and television' } as any })
+  } catch {
+    // Nothing to tidy, or tables not ready yet.
   }
 }

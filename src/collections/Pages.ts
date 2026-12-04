@@ -100,9 +100,12 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     group: 'Content',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    livePreview: {
+      url: ({ data }) => `${process.env.NEXT_PUBLIC_SERVER_URL || ''}/preview?slug=${data?.slug || ''}`,
+    },
     description: 'Create new pages here. Add sections, then publish. Add the page to the menu in Site Settings.',
   },
-  versions: { drafts: true },
+  versions: { drafts: { autosave: { interval: 400 } } },
   access: {
     read: ({ req: { user } }) => (user ? true : { _status: { equals: 'published' } }),
     create: isLoggedIn,

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'WSO TV & Film Festival – Columbia, SC',
-  description: 'A celebration of film, theatre and creative storytelling. Columbia, South Carolina.',
+  description: 'A celebration of film, television and creative storytelling. Columbia, South Carolina.',
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {

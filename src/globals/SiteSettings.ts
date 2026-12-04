@@ -63,7 +63,7 @@ export const SiteSettings: GlobalConfig = {
         },
       ],
     },
-    { name: 'footerTagline', type: 'textarea', defaultValue: 'A creative community\nfor film, theatre and culture', admin: { description: 'Press Enter to start a new line.' } },
+    { name: 'footerTagline', type: 'textarea', defaultValue: 'A creative community\nfor film and television', admin: { description: 'Press Enter to start a new line.' } },
     {
       name: 'social',
       type: 'group',

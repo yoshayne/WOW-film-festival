@@ -16,7 +16,7 @@ import { Passes } from './collections/Passes'
 import { ContactMessages } from './collections/ContactMessages'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
-import { seedDefaults } from './seed/defaults'
+import { removeTheatreDefaults, seedDefaults } from './seed/defaults'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -38,6 +38,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   onInit: async (payload) => {
     await seedDefaults(payload)
+    await removeTheatreDefaults(payload)
   },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

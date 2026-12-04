@@ -9,8 +9,7 @@ import { SponsorTile } from '../../components/SponsorTile'
 export const dynamic = 'force-dynamic'
 
 const DEFAULT_CATS = [
-  { label: 'Film Screenings', icon: 'film' },
-  { label: 'Theatre', icon: 'theatre', highlighted: true },
+  { label: 'Film Screenings', icon: 'film', highlighted: true },
   { label: 'Panels', icon: 'panels' },
   { label: 'Workshops', icon: 'workshops' },
   { label: 'Competitions', icon: 'competitions' },
@@ -63,7 +62,7 @@ export default async function Home() {
               <p className="dates">{v(h.dates, 'Apr 22 – 25, 2027')}</p>
               <p className="location">{v(h.location, 'Columbia, South Carolina')}</p>
             </div>
-            <p className="tagline">{v(h.tagline, 'A celebration of film, theatre and creative storytelling.')}</p>
+            <p className="tagline">{v(h.tagline, 'A celebration of film, television and creative storytelling.')}</p>
             <div className="hero-cta">
               <SmartLink href={ticketUrl} className="btn btn-fill"><Ticket />{v(h.primaryButtonLabel, 'Get your passes')}</SmartLink>
               <SmartLink href={v(h.secondaryButtonUrl, '/schedule')} className="btn btn-line"><CalendarDays />{v(h.secondaryButtonLabel, 'View schedule')}</SmartLink>

@@ -18,7 +18,7 @@ export const HomePage: GlobalConfig = {
         { name: 'cityYear', type: 'text', defaultValue: 'Columbia, SC 2027' },
         { name: 'dates', type: 'text', defaultValue: 'Apr 22 – 25, 2027' },
         { name: 'location', type: 'text', defaultValue: 'Columbia, South Carolina' },
-        { name: 'tagline', type: 'text', defaultValue: 'A celebration of film, theatre and creative storytelling.' },
+        { name: 'tagline', type: 'text', defaultValue: 'A celebration of film, television and creative storytelling.' },
         { name: 'primaryButtonLabel', type: 'text', defaultValue: 'Get your passes', admin: { description: 'Links to the Tickets / passes link in Site Settings.' } },
         { name: 'secondaryButtonLabel', type: 'text', defaultValue: 'View schedule' },
         { name: 'secondaryButtonUrl', type: 'text', defaultValue: '/schedule' },
@@ -28,7 +28,7 @@ export const HomePage: GlobalConfig = {
       name: 'categories',
       type: 'array',
       label: 'Category strip',
-      admin: { description: 'The row of icons under the hero. Leave empty for the default five.' },
+      admin: { description: 'The row of icons under the hero. Leave empty for the default four.' },
       fields: [
         { name: 'label', type: 'text', required: true },
         {
@@ -37,7 +37,6 @@ export const HomePage: GlobalConfig = {
           defaultValue: 'film',
           options: [
             { label: 'Film clapper', value: 'film' },
-            { label: 'Theatre masks', value: 'theatre' },
             { label: 'People', value: 'panels' },
             { label: 'Graduation cap', value: 'workshops' },
             { label: 'Trophy', value: 'competitions' },

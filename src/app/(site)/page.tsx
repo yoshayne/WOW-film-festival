@@ -52,6 +52,7 @@ export default async function Home() {
       <section className="hero">
         <div className="hero-top" style={{ backgroundImage: `url(${heroBg})` }}>
           <div className="wrap hero-inner">
+            <div className="hero-col">
             <div className="lockup">
               <img className="mark" src="/brand/wso-mark.webp" alt="WSO" />
               <h1 className="eyebrow">{v(h.eyebrow, 'TV & Film')}</h1>
@@ -66,6 +67,7 @@ export default async function Home() {
             <div className="hero-cta">
               <SmartLink href={ticketUrl} className="btn btn-fill"><Ticket />{v(h.primaryButtonLabel, 'Get your passes')}</SmartLink>
               <SmartLink href={v(h.secondaryButtonUrl, '/schedule')} className="btn btn-line"><CalendarDays />{v(h.secondaryButtonLabel, 'View schedule')}</SmartLink>
+            </div>
             </div>
           </div>
         </div>

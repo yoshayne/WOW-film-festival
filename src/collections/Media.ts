@@ -28,8 +28,16 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
-      required: true,
-      admin: { description: 'Short description of the image (for accessibility and search).' },
+      admin: { description: 'Optional. A short description of the image (for accessibility and search). If left empty, the file name is used.' },
+      hooks: {
+        beforeValidate: [
+          ({ value, data, req }) => {
+            if (value) return value
+            const name = String(data?.filename ?? (req as any)?.file?.name ?? 'Image')
+            return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim() || 'Image'
+          },
+        ],
+      },
     },
   ],
 }

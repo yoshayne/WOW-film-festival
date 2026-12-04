@@ -7,6 +7,7 @@ import * as migration_20261204_015220_passes from './20261204_015220_passes';
 import * as migration_20261204_015648_tiktok from './20261204_015648_tiktok';
 import * as migration_20261204_020005_starter_pages from './20261204_020005_starter_pages';
 import * as migration_20261204_020540_live_preview_autosave from './20261204_020540_live_preview_autosave';
+import * as migration_20261204_023645_media_alt_optional from './20261204_023645_media_alt_optional';
 
 export const migrations = [
   {
@@ -47,11 +48,16 @@ export const migrations = [
   {
     up: migration_20261204_020005_starter_pages.up,
     down: migration_20261204_020005_starter_pages.down,
-    name: '20261204_020005_starter_pages'
+    name: '20261204_020005_starter_pages',
   },
   {
     up: migration_20261204_020540_live_preview_autosave.up,
     down: migration_20261204_020540_live_preview_autosave.down,
-    name: '20261204_020540_live_preview_autosave'
+    name: '20261204_020540_live_preview_autosave',
+  },
+  {
+    up: migration_20261204_023645_media_alt_optional.up,
+    down: migration_20261204_023645_media_alt_optional.down,
+    name: '20261204_023645_media_alt_optional'
   },
 ];

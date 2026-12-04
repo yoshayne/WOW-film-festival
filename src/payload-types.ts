@@ -265,9 +265,9 @@ export interface Page {
 export interface Media {
   id: number;
   /**
-   * Short description of the image (for accessibility and search).
+   * Optional. A short description of the image (for accessibility and search). If left empty, the file name is used.
    */
-  alt: string;
+  alt?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;

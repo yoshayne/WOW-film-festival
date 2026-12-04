@@ -14,6 +14,18 @@ export const SiteSettings: GlobalConfig = {
       admin: { description: 'Where "Get Your Passes" goes (e.g. your Eventbrite page).' },
     },
     {
+      name: 'festivalYear',
+      type: 'number',
+      defaultValue: 2027,
+      admin: { description: 'The year shown on the Sponsors page. Change it each year to start a fresh sponsor list (old sponsors stay saved).' },
+    },
+    {
+      name: 'sponsorInquiryUrl',
+      type: 'text',
+      label: 'Become-a-sponsor link',
+      admin: { description: 'Where the "Become a sponsor" button goes (e.g. /contact or an email link like mailto:sponsors@example.com). Defaults to /contact.' },
+    },
+    {
       name: 'navLinks',
       type: 'array',
       label: 'Menu',

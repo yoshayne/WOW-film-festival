@@ -4,6 +4,7 @@ import { SmartLink } from '../../components/Blocks'
 import { GuestCard } from '../../components/GuestCard'
 import { CategoryStrip } from '../../components/CategoryStrip'
 import { Scroller } from '../../components/Scroller'
+import { SponsorTile } from '../../components/SponsorTile'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,6 +32,21 @@ export default async function Home() {
   const guests: any[] = (h.featuredGuests ?? []).filter((g: any) => typeof g === 'object')
   const slots = [0, 1, 2].map((i) => guests[i] ?? null)
   const ticketUrl = settings?.ticketUrl || '/passes'
+
+  let sponsors: any[] = []
+  if (h.showSponsors !== false) {
+    try {
+      const res = await payload.find({
+        collection: 'sponsors',
+        where: { and: [{ published: { equals: true } }, { year: { equals: settings?.festivalYear || 2027 } }] },
+        sort: 'sortOrder',
+        limit: 24,
+        depth: 1,
+      })
+      const order = ['presenting', 'gold', 'silver', 'bronze', 'community', 'media']
+      sponsors = (res.docs as any[]).sort((a, b) => order.indexOf(a.tier) - order.indexOf(b.tier))
+    } catch {}
+  }
 
   return (
     <>
@@ -88,6 +104,18 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {sponsors.length > 0 && (
+        <section className="sponsors-strip">
+          <div className="wrap">
+            <h2 className="strip-title">{v(h.sponsorsHeading, 'Our Sponsors & Partners')}</h2>
+            <div className="sp-grid">
+              {sponsors.map((sp) => <SponsorTile key={sp.id} sponsor={sp} />)}
+            </div>
+            <SmartLink href="/sponsors" className="strip-link">See all sponsors <ArrowRight /></SmartLink>
+          </div>
+        </section>
+      )}
     </>
   )
 }

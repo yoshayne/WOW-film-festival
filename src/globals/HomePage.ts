@@ -59,6 +59,14 @@ export const HomePage: GlobalConfig = {
     },
     {
       type: 'collapsible',
+      label: 'Sponsors strip',
+      fields: [
+        { name: 'showSponsors', type: 'checkbox', defaultValue: true, admin: { description: 'Shows a row of sponsor logos at the bottom of the home page. It stays hidden until you add sponsors.' } },
+        { name: 'sponsorsHeading', type: 'text', defaultValue: 'Our Sponsors & Partners' },
+      ],
+    },
+    {
+      type: 'collapsible',
       label: 'Experience Columbia band',
       fields: [
         { name: 'columbiaImage', type: 'upload', relationTo: 'media', admin: { description: 'Leave empty to use the default skyline.' } },

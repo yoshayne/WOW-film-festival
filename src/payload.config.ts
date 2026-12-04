@@ -11,6 +11,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Guests } from './collections/Guests'
 import { Events } from './collections/Events'
+import { Sponsors } from './collections/Sponsors'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
 
@@ -28,7 +29,7 @@ export default buildConfig({
     meta: { titleSuffix: ' – WSO Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Pages, Events, Guests, Media, Users],
+  collections: [Pages, Events, Guests, Sponsors, Media, Users],
   globals: [HomePage, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

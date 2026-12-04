@@ -20,6 +20,7 @@ export const Media: CollectionConfig = {
       { name: 'thumbnail', width: 400, height: 400, position: 'centre' },
       { name: 'card', width: 800, height: 1000, position: 'centre' },
       { name: 'wide', width: 1920, withoutEnlargement: true },
+      { name: 'logo', width: 600, withoutEnlargement: true },
     ],
     adminThumbnail: 'thumbnail',
   },

@@ -1,5 +1,6 @@
 import * as migration_20261204_005902_initial from './20261204_005902_initial';
 import * as migration_20261204_013104_events from './20261204_013104_events';
+import * as migration_20261204_014155_sponsors from './20261204_014155_sponsors';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261204_013104_events.up,
     down: migration_20261204_013104_events.down,
-    name: '20261204_013104_events'
+    name: '20261204_013104_events',
+  },
+  {
+    up: migration_20261204_014155_sponsors.up,
+    down: migration_20261204_014155_sponsors.down,
+    name: '20261204_014155_sponsors'
   },
 ];

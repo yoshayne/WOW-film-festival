@@ -70,6 +70,7 @@ export interface Config {
     pages: Page;
     events: Event;
     guests: Guest;
+    sponsors: Sponsor;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -82,6 +83,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     guests: GuestsSelect<false> | GuestsSelect<true>;
+    sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -280,6 +282,14 @@ export interface Media {
       filesize?: number | null;
       filename?: string | null;
     };
+    logo?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
   };
 }
 /**
@@ -355,6 +365,40 @@ export interface Event {
   createdAt: string;
 }
 /**
+ * Sponsor and partner logos. They appear on the Sponsors page and (optionally) on the home page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sponsors".
+ */
+export interface Sponsor {
+  id: number;
+  name: string;
+  /**
+   * A PNG or SVG with a transparent background works best.
+   */
+  logo: number | Media;
+  /**
+   * Tick this if the logo is white or very light. It will be shown on a dark tile instead of a light one.
+   */
+  logoIsLight?: boolean | null;
+  /**
+   * Optional. The logo links here.
+   */
+  websiteUrl?: string | null;
+  tier: 'presenting' | 'gold' | 'silver' | 'bronze' | 'community' | 'media';
+  /**
+   * Smaller numbers appear first within a tier.
+   */
+  sortOrder?: number | null;
+  /**
+   * Shown when this matches the Festival year in Site Settings.
+   */
+  year?: number | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -417,6 +461,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'guests';
         value: number | Guest;
+      } | null)
+    | ({
+        relationTo: 'sponsors';
+        value: number | Sponsor;
       } | null)
     | ({
         relationTo: 'media';
@@ -565,6 +613,22 @@ export interface GuestsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sponsors_select".
+ */
+export interface SponsorsSelect<T extends boolean = true> {
+  name?: T;
+  logo?: T;
+  logoIsLight?: T;
+  websiteUrl?: T;
+  tier?: T;
+  sortOrder?: T;
+  year?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -604,6 +668,16 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
         wide?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        logo?:
           | T
           | {
               url?: T;
@@ -730,6 +804,11 @@ export interface HomePage {
    */
   featuredGuests?: (number | Guest)[] | null;
   /**
+   * Shows a row of sponsor logos at the bottom of the home page. It stays hidden until you add sponsors.
+   */
+  showSponsors?: boolean | null;
+  sponsorsHeading?: string | null;
+  /**
    * Leave empty to use the default skyline.
    */
   columbiaImage?: (number | null) | Media;
@@ -750,6 +829,14 @@ export interface SiteSetting {
    * Where "Get Your Passes" goes (e.g. your Eventbrite page).
    */
   ticketUrl?: string | null;
+  /**
+   * The year shown on the Sponsors page. Change it each year to start a fresh sponsor list (old sponsors stay saved).
+   */
+  festivalYear?: number | null;
+  /**
+   * Where the "Become a sponsor" button goes (e.g. /contact or an email link like mailto:sponsors@example.com). Defaults to /contact.
+   */
+  sponsorInquiryUrl?: string | null;
   /**
    * Leave empty to use the default menu. Add a sub-menu with "Dropdown items".
    */
@@ -811,6 +898,8 @@ export interface HomePageSelect<T extends boolean = true> {
   guestsText?: T;
   guestsButtonLabel?: T;
   featuredGuests?: T;
+  showSponsors?: T;
+  sponsorsHeading?: T;
   columbiaImage?: T;
   columbiaHeading?: T;
   columbiaText?: T;
@@ -826,6 +915,8 @@ export interface HomePageSelect<T extends boolean = true> {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
+  festivalYear?: T;
+  sponsorInquiryUrl?: T;
   navLinks?:
     | T
     | {

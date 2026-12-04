@@ -271,3 +271,33 @@
   .ev-title { font-size: 22px; }
   .pill { padding: 8px 14px; font-size: 15px; }
 }
+
+/* ----- sponsors ----- */
+.sp-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.sp-tile { --h: 84px; --w: 200px; display: flex; align-items: center; justify-content: center; width: var(--w); max-width: 100%; height: var(--h); padding: 14px 20px; background: #f3f6f8; border: 2px solid transparent; border-radius: 14px; transition: box-shadow .2s, border-color .2s, transform .2s; }
+.sp-tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.sp-tile.dark { background: #0a1b24; border-color: rgba(0, 240, 255, .35); }
+a.sp-tile:hover { border-color: var(--cyan); box-shadow: 0 0 18px rgba(0, 240, 255, .45); transform: translateY(-2px); }
+.sp-tile.tier-presenting { --h: 140px; --w: 380px; }
+.sp-tile.tier-gold { --h: 110px; --w: 280px; }
+.sp-tile.tier-silver { --h: 90px; --w: 220px; }
+.sp-tile.tier-bronze, .sp-tile.tier-community, .sp-tile.tier-media { --h: 76px; --w: 180px; }
+.tier-block { text-align: center; }
+.tier-title { font-family: var(--head); font-weight: 700; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin: 0 0 22px; }
+.sponsors-strip { background: linear-gradient(180deg, #03121c, #02070b); border-top: 1px solid var(--line); padding: 34px 0 30px; text-align: center; }
+.strip-title { font-family: var(--head); font-weight: 600; font-size: 15px; letter-spacing: .24em; text-transform: uppercase; margin: 0 0 22px; color: #e6edf0; }
+.sponsors-strip .sp-tile { --h: 72px; --w: 170px; padding: 10px 16px; }
+.sponsors-strip .sp-tile.tier-presenting { --h: 84px; --w: 240px; }
+.strip-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; font-family: var(--head); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+.strip-link svg { width: 18px; height: 18px; }
+.strip-link:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .sp-grid { gap: 10px; }
+  .sp-tile.tier-presenting { --w: 100%; --h: 110px; }
+  .sp-tile.tier-gold { --w: 46%; --h: 84px; }
+  .sp-tile.tier-silver, .sp-tile.tier-bronze, .sp-tile.tier-community, .sp-tile.tier-media { --w: 46%; --h: 70px; }
+  .sponsors-strip { padding: 24px 0 22px; }
+  .sponsors-strip .sp-tile { --w: 46%; --h: 60px; }
+  .sponsors-strip .sp-tile.tier-presenting { --w: 100%; --h: 72px; }
+  .strip-title { font-size: 12px; }
+}

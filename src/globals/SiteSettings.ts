@@ -23,7 +23,17 @@ export const SiteSettings: GlobalConfig = {
       name: 'sponsorInquiryUrl',
       type: 'text',
       label: 'Become-a-sponsor link',
-      admin: { description: 'Where the "Become a sponsor" button goes (e.g. /contact or an email link like mailto:sponsors@example.com). Defaults to /contact.' },
+      admin: { description: 'Where the "Become a sponsor" button goes (e.g. /contact or an email link like mailto:sponsors@example.com). Defaults to the Contact page, set to Sponsorship.' },
+    },
+    {
+      type: 'collapsible',
+      label: 'Contact details (shown on the Contact page)',
+      fields: [
+        { name: 'contactEmail', type: 'email' },
+        { name: 'contactPhone', type: 'text' },
+        { name: 'contactAddress', type: 'textarea', admin: { description: 'Press Enter for a new line.' } },
+        { name: 'contactIntro', type: 'textarea', defaultValue: 'Questions about the festival, sponsorship, volunteering or submissions? Send us a message and the WSO team will get back to you.' },
+      ],
     },
     {
       name: 'navLinks',

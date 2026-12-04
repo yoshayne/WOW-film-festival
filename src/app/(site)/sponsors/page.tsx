@@ -50,7 +50,7 @@ export default async function SponsorsPage() {
         <div className="cta-block">
           <h2>Become a sponsor</h2>
           <p>Partner with the WSO TV &amp; Film Festival and put your brand in front of filmmakers, storytellers and audiences.</p>
-          <SmartLink href={settings?.sponsorInquiryUrl || '/contact'} className="btn btn-fill">Get in touch</SmartLink>
+          <SmartLink href={settings?.sponsorInquiryUrl || '/contact?topic=sponsorship'} className="btn btn-fill">Get in touch</SmartLink>
         </div>
       </div>
     </>

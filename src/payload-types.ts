@@ -71,6 +71,7 @@ export interface Config {
     events: Event;
     guests: Guest;
     sponsors: Sponsor;
+    'contact-messages': ContactMessage;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     events: EventsSelect<false> | EventsSelect<true>;
     guests: GuestsSelect<false> | GuestsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
+    'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -399,6 +401,22 @@ export interface Sponsor {
   createdAt: string;
 }
 /**
+ * Messages sent from the Contact page. Mark them as handled when you have replied.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages".
+ */
+export interface ContactMessage {
+  id: number;
+  name: string;
+  email: string;
+  topic?: ('general' | 'sponsorship' | 'volunteer' | 'press' | 'submissions') | null;
+  message: string;
+  status?: ('new' | 'handled') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -465,6 +483,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sponsors';
         value: number | Sponsor;
+      } | null)
+    | ({
+        relationTo: 'contact-messages';
+        value: number | ContactMessage;
       } | null)
     | ({
         relationTo: 'media';
@@ -624,6 +646,19 @@ export interface SponsorsSelect<T extends boolean = true> {
   sortOrder?: T;
   year?: T;
   published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "contact-messages_select".
+ */
+export interface ContactMessagesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  topic?: T;
+  message?: T;
+  status?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -838,9 +873,16 @@ export interface SiteSetting {
    */
   festivalYear?: number | null;
   /**
-   * Where the "Become a sponsor" button goes (e.g. /contact or an email link like mailto:sponsors@example.com). Defaults to /contact.
+   * Where the "Become a sponsor" button goes (e.g. /contact or an email link like mailto:sponsors@example.com). Defaults to the Contact page, set to Sponsorship.
    */
   sponsorInquiryUrl?: string | null;
+  contactEmail?: string | null;
+  contactPhone?: string | null;
+  /**
+   * Press Enter for a new line.
+   */
+  contactAddress?: string | null;
+  contactIntro?: string | null;
   /**
    * Leave empty to use the default menu. Add a sub-menu with "Dropdown items".
    */
@@ -922,6 +964,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
   festivalYear?: T;
   sponsorInquiryUrl?: T;
+  contactEmail?: T;
+  contactPhone?: T;
+  contactAddress?: T;
+  contactIntro?: T;
   navLinks?:
     | T
     | {

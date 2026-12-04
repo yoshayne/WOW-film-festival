@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     pages: Page;
     events: Event;
+    passes: Pass;
     guests: Guest;
     sponsors: Sponsor;
     'contact-messages': ContactMessage;
@@ -83,6 +84,7 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
+    passes: PassesSelect<false> | PassesSelect<true>;
     guests: GuestsSelect<false> | GuestsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
@@ -367,6 +369,65 @@ export interface Event {
   createdAt: string;
 }
 /**
+ * Festival pass types shown on the Passes page. Buttons link to your ticket page (set in Site Settings) unless a pass has its own link.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "passes".
+ */
+export interface Pass {
+  id: number;
+  /**
+   * e.g. All-Access Pass, Day Pass, Student Pass
+   */
+  name: string;
+  /**
+   * Type it exactly as it should show, e.g. $125 or Free
+   */
+  price: string;
+  /**
+   * Small text under the price, e.g. per person
+   */
+  priceNote?: string | null;
+  /**
+   * One or two sentences about who this pass is for.
+   */
+  description?: string | null;
+  /**
+   * One line per benefit. They show as a checklist.
+   */
+  features?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  status?: ('available' | 'soldout' | 'soon') | null;
+  /**
+   * Gives the card a glowing outline.
+   */
+  highlighted?: boolean | null;
+  /**
+   * Small label on the card, e.g. Most popular or Best value
+   */
+  badge?: string | null;
+  buttonLabel?: string | null;
+  /**
+   * Optional. Leave empty to use the main ticket link from Site Settings.
+   */
+  buttonUrl?: string | null;
+  /**
+   * Smaller numbers appear first.
+   */
+  sortOrder?: number | null;
+  /**
+   * Shown when this matches the Festival year in Site Settings.
+   */
+  year?: number | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Sponsor and partner logos. They appear on the Sponsors page and (optionally) on the home page.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -475,6 +536,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'events';
         value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'passes';
+        value: number | Pass;
       } | null)
     | ({
         relationTo: 'guests';
@@ -613,6 +678,32 @@ export interface EventsSelect<T extends boolean = true> {
   description?: T;
   image?: T;
   guests?: T;
+  year?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "passes_select".
+ */
+export interface PassesSelect<T extends boolean = true> {
+  name?: T;
+  price?: T;
+  priceNote?: T;
+  description?: T;
+  features?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  status?: T;
+  highlighted?: T;
+  badge?: T;
+  buttonLabel?: T;
+  buttonUrl?: T;
+  sortOrder?: T;
   year?: T;
   published?: T;
   updatedAt?: T;
@@ -865,9 +956,14 @@ export interface HomePage {
 export interface SiteSetting {
   id: number;
   /**
-   * Where "Get Your Passes" goes (e.g. your Eventbrite page).
+   * Where "Get Your Passes" and the buttons on the Passes page go (e.g. your Eventbrite page). Leave empty to open the Passes page.
    */
   ticketUrl?: string | null;
+  passesIntro?: string | null;
+  /**
+   * Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.
+   */
+  passesNote?: string | null;
   /**
    * The year shown on the Sponsors page. Change it each year to start a fresh sponsor list (old sponsors stay saved).
    */
@@ -962,6 +1058,8 @@ export interface HomePageSelect<T extends boolean = true> {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
+  passesIntro?: T;
+  passesNote?: T;
   festivalYear?: T;
   sponsorInquiryUrl?: T;
   contactEmail?: T;

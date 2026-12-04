@@ -11,7 +11,15 @@ export const SiteSettings: GlobalConfig = {
       name: 'ticketUrl',
       type: 'text',
       label: 'Tickets / passes link',
-      admin: { description: 'Where "Get Your Passes" goes (e.g. your Eventbrite page).' },
+      admin: { description: 'Where "Get Your Passes" and the buttons on the Passes page go (e.g. your Eventbrite page). Leave empty to open the Passes page.' },
+    },
+    {
+      type: 'collapsible',
+      label: 'Passes page text',
+      fields: [
+        { name: 'passesIntro', type: 'textarea', defaultValue: 'Choose the pass that fits how you want to experience the festival.' },
+        { name: 'passesNote', type: 'textarea', admin: { description: 'Optional small print under the passes, e.g. refund policy or group discounts. Press Enter for a new line.' } },
+      ],
     },
     {
       name: 'festivalYear',

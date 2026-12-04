@@ -63,6 +63,7 @@ export const HomePage: GlobalConfig = {
       fields: [
         { name: 'showSponsors', type: 'checkbox', defaultValue: true, admin: { description: 'Shows a row of sponsor logos at the bottom of the home page. It stays hidden until you add sponsors.' } },
         { name: 'sponsorsHeading', type: 'text', defaultValue: 'Our Sponsors & Partners' },
+        { name: 'sponsorsMonochrome', type: 'checkbox', label: 'Show logos as small white silhouettes', defaultValue: true, admin: { description: 'A quiet, uniform look. Works best with PNG/SVG logos that have a transparent background. Untick to show full-colour logos on light tiles.' } },
       ],
     },
     {

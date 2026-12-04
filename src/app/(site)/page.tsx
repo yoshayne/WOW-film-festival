@@ -40,7 +40,7 @@ export default async function Home() {
         collection: 'sponsors',
         where: { and: [{ published: { equals: true } }, { year: { equals: settings?.festivalYear || 2027 } }] },
         sort: 'sortOrder',
-        limit: 24,
+        limit: 10,
         depth: 1,
       })
       const order = ['presenting', 'gold', 'silver', 'bronze', 'community', 'media']
@@ -109,8 +109,8 @@ export default async function Home() {
         <section className="sponsors-strip">
           <div className="wrap">
             <h2 className="strip-title">{v(h.sponsorsHeading, 'Our Sponsors & Partners')}</h2>
-            <div className="sp-grid">
-              {sponsors.map((sp) => <SponsorTile key={sp.id} sponsor={sp} />)}
+            <div className={`sp-grid${h.sponsorsMonochrome !== false ? ' mono' : ''}`}>
+              {sponsors.map((sp) => <SponsorTile key={sp.id} sponsor={sp} mono={h.sponsorsMonochrome !== false} />)}
             </div>
             <SmartLink href="/sponsors" className="strip-link">See all sponsors <ArrowRight /></SmartLink>
           </div>

@@ -809,6 +809,10 @@ export interface HomePage {
   showSponsors?: boolean | null;
   sponsorsHeading?: string | null;
   /**
+   * A quiet, uniform look. Works best with PNG/SVG logos that have a transparent background. Untick to show full-colour logos on light tiles.
+   */
+  sponsorsMonochrome?: boolean | null;
+  /**
    * Leave empty to use the default skyline.
    */
   columbiaImage?: (number | null) | Media;
@@ -900,6 +904,7 @@ export interface HomePageSelect<T extends boolean = true> {
   featuredGuests?: T;
   showSponsors?: T;
   sponsorsHeading?: T;
+  sponsorsMonochrome?: T;
   columbiaImage?: T;
   columbiaHeading?: T;
   columbiaText?: T;

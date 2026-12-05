@@ -34,6 +34,12 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: ' – WSO Admin' },
     importMap: { baseDir: path.resolve(dirname) },
+    components: {
+      providers: ['/components/admin/HelpProvider#HelpProvider'],
+      afterNavLinks: ['/components/admin/HelpNavLink#HelpNavLink'],
+      beforeDashboard: ['/components/admin/DashboardWelcome#DashboardWelcome'],
+      views: { help: { Component: '/components/admin/HelpView#HelpView', path: '/help' } },
+    },
   },
   collections: [Pages, Events, Passes, Guests, Sponsors, ContactMessages, MonologueEntries, SubmissionSignups, Media, Users],
   globals: [HomePage, SiteSettings],

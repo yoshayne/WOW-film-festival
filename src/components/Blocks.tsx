@@ -64,6 +64,35 @@ export async function Blocks({ blocks }: { blocks?: any[] | null }) {
               </section>
             )
           }
+          case 'teamGrid':
+            return (
+              <section className="team-block" key={b.id ?? i}>
+                {b.heading ? <h2>{b.heading}</h2> : null}
+                {b.intro ? <p className="team-intro">{b.intro}</p> : null}
+                <div className="team-grid">
+                  {(b.members ?? []).map((m: any) => {
+                    const photo = mediaUrl(m.photo, 'thumbnail')
+                    return (
+                      <div className="team-card" key={m.id ?? m.name}>
+                        {photo ? (
+                          <img className="team-photo" src={photo} alt={m.name} loading="lazy" />
+                        ) : (
+                          <svg className="team-photo" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden>
+                            <rect width="200" height="200" fill="#b9bbc0" />
+                            <circle cx="100" cy="72" r="36" fill="#5b5d62" />
+                            <path d="M20 200c0-50 36-76 80-76s80 26 80 76Z" fill="#5b5d62" />
+                          </svg>
+                        )}
+                        <div className="team-info">
+                          <div className="team-name">{m.name}</div>
+                          {m.role ? <div className="team-role">{m.role}</div> : null}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+            )
           case 'cardGrid':
             return (
               <section className="card-grid-block" key={b.id ?? i}>

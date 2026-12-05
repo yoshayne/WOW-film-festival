@@ -12,6 +12,7 @@ import * as migration_20261204_025043_bucket_check from './20261204_025043_bucke
 import * as migration_20261204_034919_card_tag_patches from './20261204_034919_card_tag_patches';
 import * as migration_20261204_035955_monologue_slam from './20261204_035955_monologue_slam';
 import * as migration_20261205_122926_film_submissions from './20261205_122926_film_submissions';
+import * as migration_20261205_160016_team_grid from './20261205_160016_team_grid';
 
 export const migrations = [
   {
@@ -82,6 +83,11 @@ export const migrations = [
   {
     up: migration_20261205_122926_film_submissions.up,
     down: migration_20261205_122926_film_submissions.down,
-    name: '20261205_122926_film_submissions'
+    name: '20261205_122926_film_submissions',
+  },
+  {
+    up: migration_20261205_160016_team_grid.up,
+    down: migration_20261205_160016_team_grid.down,
+    name: '20261205_160016_team_grid'
   },
 ];

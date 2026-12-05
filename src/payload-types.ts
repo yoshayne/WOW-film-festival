@@ -242,6 +242,33 @@ export interface Page {
         | {
             heading?: string | null;
             /**
+             * Optional line under the heading.
+             */
+            intro?: string | null;
+            /**
+             * Add, remove and drag to reorder. Click "Choose from existing" or "Create new" to add each photo.
+             */
+            members?:
+              | {
+                  /**
+                   * Square-ish headshots work best. Leave empty to show a placeholder.
+                   */
+                  photo?: (number | null) | Media;
+                  name: string;
+                  /**
+                   * e.g. Festival Director
+                   */
+                  role?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'teamGrid';
+          }
+        | {
+            heading?: string | null;
+            /**
              * Leave empty to show every guest.
              */
             guests?: (number | Guest)[] | null;
@@ -737,6 +764,22 @@ export interface PagesSelect<T extends boolean = true> {
                     text?: T;
                     label?: T;
                     url?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
+        teamGrid?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              members?:
+                | T
+                | {
+                    photo?: T;
+                    name?: T;
+                    role?: T;
                     id?: T;
                   };
               id?: T;

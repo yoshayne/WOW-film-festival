@@ -3,17 +3,20 @@ import { doc, h2, p, ul } from './lexical'
 
 // Starter pages, adapted from the existing wsofestival.com site for the 2027 TV & Film festival.
 // They are created once, then belong to the staff: edit or delete them freely in the admin.
-const TEAM = [
-  'Tangie Beaty, Executive Producer',
-  'Josetra Baxter, Executive Producer',
-  'Tamara Finkbeiner, Executive Producer',
-  'Shayne Johnson, Visual Communications Director',
-  'Donna Johnson, Technical Experience Director',
-  'Tanisha Brown, Festival Director',
-  'Festival Coordinator (position open)',
-  'Festival Administrative Assistant (position open)',
-  'Festival Experience Coordinator (position open)',
+const TEAM_MEMBERS = [
+  { name: 'Tangie Beaty', role: 'Executive Producer' },
+  { name: 'Josetra Baxter', role: 'Executive Producer' },
+  { name: 'Tamara Finkbeiner', role: 'Executive Producer' },
+  { name: 'Shayne Johnson', role: 'Visual Communications Director' },
+  { name: 'Donna Johnson', role: 'Technical Experience Director' },
+  { name: 'Tanisha Brown', role: 'Festival Director' },
+  { name: 'Open position', role: 'Festival Coordinator' },
+  { name: 'Open position', role: 'Festival Administrative Assistant' },
+  { name: 'Open position', role: 'Festival Experience Coordinator' },
 ]
+
+// Plain-text version, used only to recognise and upgrade an older About page.
+const TEAM = TEAM_MEMBERS.map((m) => (m.name === 'Open position' ? `${m.role} (position open)` : `${m.name}, ${m.role}`))
 
 const PAGES = [
   {
@@ -49,13 +52,7 @@ const PAGES = [
           p('Whether you are sharing your work or looking for it, this is where creativity meets opportunity. Join us and be part of the movement shaping the future of storytelling.'),
         ),
       },
-      {
-        blockType: 'text',
-        content: doc(
-          h2('Meet the team'),
-          ul(TEAM),
-        ),
-      },
+      { blockType: 'teamGrid', heading: 'Meet the team', members: TEAM_MEMBERS },
       {
         blockType: 'cta',
         heading: 'Learn more about WOW Studio One',
@@ -318,5 +315,24 @@ export async function linkFilmSubmissions(payload: Payload) {
     if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
   } catch {
     // Nothing to update.
+  }
+}
+
+/** Upgrades the About page's plain team list to the photo grid, so photos can be uploaded for each person. Runs once the list is the current one. */
+export async function upgradeTeamToPhotoGrid(payload: Payload) {
+  try {
+    const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'about' } }, limit: 1, depth: 0 })).docs[0]
+    if (!page || (page.sections ?? []).some((b: any) => b.blockType === 'teamGrid')) return
+    let changed = false
+    const sections = (page.sections ?? []).map((b: any) => {
+      if (b.blockType === 'text' && JSON.stringify(b.content).includes('Tangie Beaty, Executive Producer')) {
+        changed = true
+        return { blockType: 'teamGrid', heading: 'Meet the team', members: TEAM_MEMBERS }
+      }
+      return b
+    })
+    if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+  } catch {
+    // Nothing to upgrade.
   }
 }

@@ -75,6 +75,27 @@ const CtaBlock: Block = {
   ],
 }
 
+const TeamGridBlock: Block = {
+  slug: 'teamGrid',
+  labels: { singular: 'Team photos', plural: 'Team photo grids' },
+  fields: [
+    { name: 'heading', type: 'text', defaultValue: 'Meet the team' },
+    { name: 'intro', type: 'textarea', admin: { description: 'Optional line under the heading.' } },
+    {
+      name: 'members',
+      type: 'array',
+      minRows: 1,
+      labels: { singular: 'Team member', plural: 'Team members' },
+      admin: { description: 'Add, remove and drag to reorder. Click "Choose from existing" or "Create new" to add each photo.' },
+      fields: [
+        { name: 'photo', type: 'upload', relationTo: 'media', admin: { description: 'Square-ish headshots work best. Leave empty to show a placeholder.' } },
+        { name: 'name', type: 'text', required: true },
+        { name: 'role', type: 'text', admin: { description: 'e.g. Festival Director' } },
+      ],
+    },
+  ],
+}
+
 const CardGridBlock: Block = {
   slug: 'cardGrid',
   labels: { singular: 'Card grid', plural: 'Card grids' },
@@ -128,7 +149,7 @@ export const Pages: CollectionConfig = {
     {
       name: 'sections',
       type: 'blocks',
-      blocks: [TextBlock, ImageBlock, ImageTextBlock, CardGridBlock, GuestGridBlock, CtaBlock],
+      blocks: [TextBlock, ImageBlock, ImageTextBlock, CardGridBlock, TeamGridBlock, GuestGridBlock, CtaBlock],
     },
   ],
 }

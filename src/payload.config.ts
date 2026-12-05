@@ -19,7 +19,7 @@ import { MonologueEntries } from './collections/MonologueEntries'
 import { SubmissionSignups } from './collections/SubmissionSignups'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
-import { removeTheatreDefaults, seedDefaults, updateTeamList, addMonologueSlamCard, linkMonologueSignup, replaceDirectoryCard, linkFilmSubmissions } from './seed/defaults'
+import { removeTheatreDefaults, seedDefaults, updateTeamList, addMonologueSlamCard, linkMonologueSignup, replaceDirectoryCard, linkFilmSubmissions, upgradeTeamToPhotoGrid } from './seed/defaults'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -83,6 +83,7 @@ export default buildConfig({
     await linkMonologueSignup(payload)
     await replaceDirectoryCard(payload)
     await linkFilmSubmissions(payload)
+    await upgradeTeamToPhotoGrid(payload)
   },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

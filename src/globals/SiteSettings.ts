@@ -23,6 +23,19 @@ export const SiteSettings: GlobalConfig = {
     },
     {
       type: 'collapsible',
+      label: 'Film submissions',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'submissionsUrl',
+          type: 'text',
+          label: 'Submission link (when open)',
+          admin: { description: 'Leave EMPTY while submissions are "opening soon" (the page shows the notify form). Paste your FilmFreeway link here when submissions open and the page switches to a Submit button.' },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
       label: 'Monologue Slam',
       admin: { initCollapsed: true },
       fields: [

@@ -30,6 +30,7 @@ export const DEFAULT_NAV = [
     label: 'Get Involved',
     url: '/get-involved',
     children: [
+      { label: 'Film submissions', url: '/film-submissions' },
       { label: 'Sponsors', url: '/sponsors' },
       { label: 'Volunteer', url: '/contact?topic=volunteer' },
     ],

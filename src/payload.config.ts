@@ -16,9 +16,10 @@ import { Sponsors } from './collections/Sponsors'
 import { Passes } from './collections/Passes'
 import { ContactMessages } from './collections/ContactMessages'
 import { MonologueEntries } from './collections/MonologueEntries'
+import { SubmissionSignups } from './collections/SubmissionSignups'
 import { HomePage } from './globals/HomePage'
 import { SiteSettings } from './globals/SiteSettings'
-import { removeTheatreDefaults, seedDefaults, updateTeamList, addMonologueSlamCard, linkMonologueSignup, replaceDirectoryCard } from './seed/defaults'
+import { removeTheatreDefaults, seedDefaults, updateTeamList, addMonologueSlamCard, linkMonologueSignup, replaceDirectoryCard, linkFilmSubmissions } from './seed/defaults'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -34,7 +35,7 @@ export default buildConfig({
     meta: { titleSuffix: ' – WSO Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Pages, Events, Passes, Guests, Sponsors, ContactMessages, MonologueEntries, Media, Users],
+  collections: [Pages, Events, Passes, Guests, Sponsors, ContactMessages, MonologueEntries, SubmissionSignups, Media, Users],
   globals: [HomePage, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -81,6 +82,7 @@ export default buildConfig({
     await addMonologueSlamCard(payload)
     await linkMonologueSignup(payload)
     await replaceDirectoryCard(payload)
+    await linkFilmSubmissions(payload)
   },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

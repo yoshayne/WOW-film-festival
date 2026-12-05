@@ -134,9 +134,9 @@ const PAGES = [
           },
           {
             title: 'Submit your film',
-            text: 'Have a film or television project? Submit it for consideration through FilmFreeway.',
-            label: 'Submit on FilmFreeway',
-            url: 'https://filmfreeway.com/WSOFestival',
+            text: 'Have a film or television project? Film submissions are opening soon. Get notified the moment they open.',
+            label: 'Get notified',
+            url: '/film-submissions',
           },
           {
             tag: 'Competitions',
@@ -293,5 +293,30 @@ export async function replaceDirectoryCard(payload: Payload) {
     if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
   } catch {
     // Nothing to replace.
+  }
+}
+
+/** Points the "Submit your film" card at the new Film Submissions page (only if it still has the old FilmFreeway link). */
+export async function linkFilmSubmissions(payload: Payload) {
+  try {
+    const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'get-involved' } }, limit: 1, depth: 0 })).docs[0]
+    if (!page) return
+    let changed = false
+    const sections = (page.sections ?? []).map((b: any) => {
+      if (b.blockType !== 'cardGrid') return b
+      return {
+        ...b,
+        cards: (b.cards ?? []).map((c: any) => {
+          if (c.title === 'Submit your film' && String(c.url || '').includes('filmfreeway.com')) {
+            changed = true
+            return { ...c, text: 'Have a film or television project? Film submissions are opening soon. Get notified the moment they open.', label: 'Get notified', url: '/film-submissions' }
+          }
+          return c
+        }),
+      }
+    })
+    if (changed) await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+  } catch {
+    // Nothing to update.
   }
 }

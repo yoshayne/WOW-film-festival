@@ -379,3 +379,9 @@ a.ci-row:hover { color: var(--cyan); }
 
 .card-item .btn { max-width: 100%; white-space: normal; }
 .field small { color: #9fb6bd; font-size: 15px; line-height: 1.4; }
+
+/* ----- film submissions page ----- */
+.submissions-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.submissions-art { width: 100%; height: auto; border-radius: 18px; border: 2px solid rgba(0,240,255,.35); box-shadow: 0 0 28px rgba(0,240,255,.18); display: block; }
+.submissions-h { font-family: var(--body); font-size: 32px; margin: 0 0 22px; }
+@media (max-width: 980px) { .submissions-grid { grid-template-columns: 1fr; gap: 28px; } .submissions-art { max-width: 560px; } .submissions-h { font-size: 26px; } }

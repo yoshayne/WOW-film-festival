@@ -74,6 +74,7 @@ export interface Config {
     sponsors: Sponsor;
     'contact-messages': ContactMessage;
     'monologue-entries': MonologueEntry;
+    'submission-signups': SubmissionSignup;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -90,6 +91,7 @@ export interface Config {
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     'monologue-entries': MonologueEntriesSelect<false> | MonologueEntriesSelect<true>;
+    'submission-signups': SubmissionSignupsSelect<false> | SubmissionSignupsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -533,6 +535,24 @@ export interface MonologueEntry {
   createdAt: string;
 }
 /**
+ * People who asked to be told when film submissions open. Email them when you open submissions, then tick "Notified".
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "submission-signups".
+ */
+export interface SubmissionSignup {
+  id: number;
+  name: string;
+  email: string;
+  projectType?: ('short' | 'feature' | 'tv' | 'doc' | 'unsure') | null;
+  /**
+   * Tick once you have emailed them.
+   */
+  notified?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -611,6 +631,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'monologue-entries';
         value: number | MonologueEntry;
+      } | null)
+    | ({
+        relationTo: 'submission-signups';
+        value: number | SubmissionSignup;
       } | null)
     | ({
         relationTo: 'media';
@@ -850,6 +874,18 @@ export interface MonologueEntriesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "submission-signups_select".
+ */
+export interface SubmissionSignupsSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  projectType?: T;
+  notified?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1060,6 +1096,10 @@ export interface SiteSetting {
    */
   passesNote?: string | null;
   /**
+   * Leave EMPTY while submissions are "opening soon" (the page shows the notify form). Paste your FilmFreeway link here when submissions open and the page switches to a Submit button.
+   */
+  submissionsUrl?: string | null;
+  /**
    * Untick to close signups. The page then says entries are closed.
    */
   monologueOpen?: boolean | null;
@@ -1162,6 +1202,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   ticketUrl?: T;
   passesIntro?: T;
   passesNote?: T;
+  submissionsUrl?: T;
   monologueOpen?: T;
   appliedPatches?: T;
   contentSeeded?: T;

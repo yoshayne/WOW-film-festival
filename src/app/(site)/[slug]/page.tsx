@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
 import { getClient } from '../../../lib'
-import { Blocks } from '../../../components/Blocks'
+import { PageView } from '../../../components/PageView'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,18 +31,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const preview = (await draftMode()).isEnabled
   const page = await getPage(slug, preview)
   if (!page) notFound()
-  return (
-    <>
-      <div className="page-head">
-        <div className="wrap">
-          <h1>{page.title}</h1>
-          <div className="h2-bar" style={{ marginTop: 16 }} />
-          {page.intro ? <p>{page.intro}</p> : null}
-        </div>
-      </div>
-      <div className="wrap blocks">
-        <Blocks blocks={page.sections} />
-      </div>
-    </>
-  )
+  return <PageView page={page} />
 }

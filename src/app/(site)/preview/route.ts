@@ -8,8 +8,8 @@ export async function GET(request: Request) {
   const { user } = await payload.auth({ headers: await headers() })
   if (!user) return new Response('Please sign in to the admin first.', { status: 401 })
 
-  const slug = new URL(request.url).searchParams.get('slug') || ''
+  const id = new URL(request.url).searchParams.get('id') || ''
   const draft = await draftMode()
   draft.enable()
-  redirect(`/${slug.replace(/^\/+/, '')}`)
+  redirect(/^\d+$/.test(id) ? `/preview/${id}` : '/')
 }

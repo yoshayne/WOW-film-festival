@@ -14,7 +14,7 @@ export const Sponsors: CollectionConfig = {
   slug: 'sponsors',
   labels: { singular: 'Sponsor', plural: 'Sponsors' },
   admin: {
-    livePreview: { url: '/sponsors' },
+    livePreview: { url: '/sponsors', openByDefault: true },
     useAsTitle: 'name',
     group: 'Content',
     defaultColumns: ['name', 'tier', 'year', 'sortOrder', 'published'],

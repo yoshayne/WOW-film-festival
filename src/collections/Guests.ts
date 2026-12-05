@@ -7,7 +7,7 @@ const slugify = (v: string) =>
 export const Guests: CollectionConfig = {
   slug: 'guests',
   admin: {
-    livePreview: { url: ({ data }) => `/guests/${data?.slug || ''}` },
+    livePreview: { url: ({ data }) => `/guests/${data?.slug || ''}`, openByDefault: true },
     useAsTitle: 'name',
     group: 'Content',
     defaultColumns: ['name', 'title', 'featured', 'year'],

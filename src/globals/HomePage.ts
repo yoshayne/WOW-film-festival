@@ -4,7 +4,7 @@ import { isLoggedIn } from '../access'
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
   label: 'Home Page',
-  admin: { group: 'Content', description: 'Everything on the home page can be changed here.', livePreview: { url: '/' } },
+  admin: { group: 'Content', description: 'Everything on the home page can be changed here.', livePreview: { url: '/', openByDefault: true } },
   access: { read: () => true, update: isLoggedIn },
   fields: [
     {

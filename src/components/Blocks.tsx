@@ -1,16 +1,15 @@
-import Link from 'next/link'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { getClient, mediaUrl } from '../lib'
 import { GuestCard } from './GuestCard'
+import { SmartLink } from './SmartLink'
+import { ScheduleSection } from './sections/ScheduleSection'
+import { PassesSection } from './sections/PassesSection'
+import { SponsorsSection } from './sections/SponsorsSection'
+import { ContactSection } from './sections/ContactSection'
+import { NotifySection } from './sections/NotifySection'
+import { MonologueSection } from './sections/MonologueSection'
 
-const isExternal = (u: string) => /^https?:\/\//.test(u)
-export function SmartLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
-  return isExternal(href) ? (
-    <a href={href} className={className} target="_blank" rel="noreferrer">{children}</a>
-  ) : (
-    <Link href={href} className={className}>{children}</Link>
-  )
-}
+export { SmartLink }
 
 async function GuestGrid({ block }: { block: any }) {
   const payload = await getClient()
@@ -34,7 +33,7 @@ async function GuestGrid({ block }: { block: any }) {
   )
 }
 
-export async function Blocks({ blocks }: { blocks?: any[] | null }) {
+export async function Blocks({ blocks, searchParams }: { blocks?: any[] | null; searchParams?: Record<string, string | undefined> }) {
   if (!blocks?.length) return null
   return (
     <>
@@ -109,6 +108,18 @@ export async function Blocks({ blocks }: { blocks?: any[] | null }) {
                 </div>
               </section>
             )
+          case 'scheduleList':
+            return <ScheduleSection block={b} searchParams={searchParams} key={b.id ?? i} />
+          case 'passesList':
+            return <PassesSection block={b} key={b.id ?? i} />
+          case 'sponsorsList':
+            return <SponsorsSection block={b} key={b.id ?? i} />
+          case 'contactForm':
+            return <ContactSection block={b} searchParams={searchParams} key={b.id ?? i} />
+          case 'notifyForm':
+            return <NotifySection block={b} key={b.id ?? i} />
+          case 'monologueForm':
+            return <MonologueSection block={b} key={b.id ?? i} />
           case 'guestGrid':
             return <GuestGrid block={b} key={b.id ?? i} />
           case 'cta':

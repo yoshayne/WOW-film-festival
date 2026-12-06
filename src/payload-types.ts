@@ -277,6 +277,67 @@ export interface Page {
             blockType: 'guestGrid';
           }
         | {
+            /**
+             * The events themselves are managed under "Schedule / Events" in the left menu.
+             */
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scheduleList';
+          }
+        | {
+            /**
+             * The passes themselves are managed under "Passes" in the left menu.
+             */
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'passesList';
+          }
+        | {
+            /**
+             * The logos themselves are managed under "Sponsors" in the left menu.
+             */
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'sponsorsList';
+          }
+        | {
+            /**
+             * Email, phone and address come from Site Settings.
+             */
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactForm';
+          }
+        | {
+            /**
+             * The artwork. Leave empty for the default "Opening soon" graphic.
+             */
+            image?: (number | null) | Media;
+            soonText?: string | null;
+            openText?: string | null;
+            /**
+             * Open or close submissions in Site Settings → Film submissions.
+             */
+            heading?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'notifyForm';
+          }
+        | {
+            sideHeading?: string | null;
+            /**
+             * Press Enter twice for a new paragraph. Open or close signups in Site Settings → Monologue Slam.
+             */
+            sideText?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'monologueForm';
+          }
+        | {
             heading: string;
             text?: string | null;
             label?: string | null;
@@ -790,6 +851,52 @@ export interface PagesSelect<T extends boolean = true> {
           | {
               heading?: T;
               guests?: T;
+              id?: T;
+              blockName?: T;
+            };
+        scheduleList?:
+          | T
+          | {
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        passesList?:
+          | T
+          | {
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        sponsorsList?:
+          | T
+          | {
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        contactForm?:
+          | T
+          | {
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        notifyForm?:
+          | T
+          | {
+              image?: T;
+              soonText?: T;
+              openText?: T;
+              heading?: T;
+              id?: T;
+              blockName?: T;
+            };
+        monologueForm?:
+          | T
+          | {
+              sideHeading?: T;
+              sideText?: T;
               id?: T;
               blockName?: T;
             };

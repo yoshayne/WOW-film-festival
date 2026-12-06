@@ -19,7 +19,7 @@ export const TOPICS: Topic[] = [
   {
     id: 'pages',
     title: 'Create or edit a page',
-    summary: 'Pages such as About and Get Involved are built from sections you can add, reorder and remove.',
+    summary: 'Every page on the website is listed under Pages, including About, Get Involved, Schedule, Passes, Sponsors, Guests, Contact, Film Submissions and the Monologue Slam. Each is built from sections you can add, reorder and remove.',
     steps: [
       'Click "Pages" in the left menu, then "Create New" (or click an existing page to edit it).',
       'Type a Title and, if you like, an Intro line.',
@@ -28,7 +28,7 @@ export const TOPICS: Topic[] = [
       'Watch the preview on the right as you work. When it looks right, click "Publish changes".',
       'To show the page in the menu, add it in Site Settings → Menu links.',
     ],
-    tip: 'Until you click Publish changes, visitors see nothing new. Your work is saved as a draft automatically.',
+    tip: 'Until you click Publish changes, visitors see nothing new. Your work is saved as a draft automatically. Pages like Schedule, Passes and Contact contain a live section (the events, passes, form). Keep that section on the page and move it, or edit the text around it.',
     go: { label: 'Open Pages', href: '/admin/collections/pages' },
   },
   {

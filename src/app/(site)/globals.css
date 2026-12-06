@@ -397,3 +397,4 @@ a.ci-row:hover { color: var(--cyan); }
 .team-role { font-size: 18px; line-height: 1.25; margin-top: 6px; color: #fff; }
 @media (max-width: 980px) { .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .team-block h2 { font-size: 30px; } .team-name { font-size: 15px; } .team-role { font-size: 16px; } }
+.submissions-lead { font-size: 22px; line-height: 1.45; margin: 0 0 26px; max-width: 760px; }

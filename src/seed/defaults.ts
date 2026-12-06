@@ -336,3 +336,68 @@ export async function upgradeTeamToPhotoGrid(payload: Payload) {
     // Nothing to upgrade.
   }
 }
+
+const MONOLOGUE_SIDE =
+  'Submit a short self-tape, headshot, and acting résumé or brief bio for a chance to compete live in Columbia, South Carolina.\n\nSelected actors will perform before a panel of industry professionals and a festival audience.\n\nThe prize: the grand prize winner receives $200 cash and a private 15-minute career conversation with a participating casting director. The top three performers will be recognized at The Awards, the festival’s Saturday evening gala.'
+
+/** Pages that used to be built into the site. They are now normal pages staff can edit; the live parts are blocks. */
+export function functionalPages(settings: any = {}) {
+  return [
+    { slug: 'schedule', title: 'Schedule', intro: 'Screenings, panels, workshops and more. Times are Eastern.', sections: [{ blockType: 'scheduleList' }] },
+    {
+      slug: 'passes',
+      title: 'Passes',
+      intro: settings?.passesIntro || 'Choose the pass that fits how you want to experience the festival.',
+      sections: [{ blockType: 'passesList' }],
+    },
+    {
+      slug: 'sponsors',
+      title: 'Sponsors & Partners',
+      intro: 'Thank you to the organizations that make the festival possible.',
+      sections: [
+        { blockType: 'sponsorsList' },
+        {
+          blockType: 'cta',
+          heading: 'Become a sponsor',
+          text: 'Partner with the WSO TV & Film Festival and put your brand in front of filmmakers, storytellers and audiences.',
+          label: 'Get in touch',
+          url: settings?.sponsorInquiryUrl || '/contact?topic=sponsorship',
+        },
+      ],
+    },
+    { slug: 'guests', title: 'Guests', intro: 'Actors, producers, directors and industry leaders joining the festival.', sections: [{ blockType: 'guestGrid' }] },
+    {
+      slug: 'contact',
+      title: 'Contact',
+      intro:
+        settings?.contactIntro ||
+        'Questions about the festival, sponsorship, volunteering or submissions? Send us a message and the WSO team will get back to you.',
+      sections: [{ blockType: 'contactForm', heading: 'WSO TV & Film Festival' }],
+    },
+    { slug: 'film-submissions', title: 'Film Submissions', intro: '', sections: [{ blockType: 'notifyForm' }] },
+    {
+      slug: 'monologue-slam',
+      title: 'The Monologue Slam',
+      intro: 'Actors, bring us the monologue that shows what you can do. Three minutes. Comedy or drama.',
+      sections: [{ blockType: 'monologueForm', sideHeading: 'How it works', sideText: MONOLOGUE_SIDE }],
+    },
+  ]
+}
+
+/** Creates the editable versions of the built-in pages once. Staff can edit or delete them afterwards. */
+export async function seedFunctionalPages(payload: Payload) {
+  try {
+    const settings: any = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const applied: string = settings?.appliedPatches || ''
+    if (applied.includes('functional-pages')) return
+    for (const page of functionalPages(settings)) {
+      const existing = await payload.find({ collection: 'pages', where: { slug: { equals: page.slug } }, limit: 1 })
+      if (existing.docs.length) continue
+      await payload.create({ collection: 'pages', data: { ...page, _status: 'published' } as any, draft: false })
+    }
+    await payload.updateGlobal({ slug: 'site-settings', data: { appliedPatches: `${applied} functional-pages`.trim() } as any })
+    payload.logger.info('Editable pages created for Schedule, Passes, Sponsors, Guests, Contact, Film Submissions and Monologue Slam.')
+  } catch {
+    payload.logger.warn('Editable built-in pages were not created this time; will retry on the next start.')
+  }
+}

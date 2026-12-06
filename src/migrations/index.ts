@@ -13,6 +13,7 @@ import * as migration_20261204_034919_card_tag_patches from './20261204_034919_c
 import * as migration_20261204_035955_monologue_slam from './20261204_035955_monologue_slam';
 import * as migration_20261205_122926_film_submissions from './20261205_122926_film_submissions';
 import * as migration_20261205_160016_team_grid from './20261205_160016_team_grid';
+import * as migration_20261206_003845_editable_pages from './20261206_003845_editable_pages';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261205_160016_team_grid.up,
     down: migration_20261205_160016_team_grid.down,
-    name: '20261205_160016_team_grid'
+    name: '20261205_160016_team_grid',
+  },
+  {
+    up: migration_20261206_003845_editable_pages.up,
+    down: migration_20261206_003845_editable_pages.down,
+    name: '20261206_003845_editable_pages'
   },
 ];

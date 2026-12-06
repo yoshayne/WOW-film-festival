@@ -1,7 +1,7 @@
 import { Blocks } from './Blocks'
 
 /** How a CMS page looks. Used by the public page and by the admin preview, so they always match. */
-export function PageView({ page }: { page: any }) {
+export function PageView({ page, searchParams }: { page: any; searchParams?: Record<string, string | undefined> }) {
   return (
     <>
       <div className="page-head">
@@ -12,7 +12,7 @@ export function PageView({ page }: { page: any }) {
         </div>
       </div>
       <div className="wrap blocks">
-        <Blocks blocks={page.sections} />
+        <Blocks blocks={page.sections} searchParams={searchParams} />
       </div>
     </>
   )

@@ -75,6 +75,49 @@ const CtaBlock: Block = {
   ],
 }
 
+const headingOnly = (label: string, desc?: string): Block['fields'] => [
+  { name: 'heading', type: 'text', label, admin: { description: desc } },
+]
+
+const ScheduleBlock: Block = {
+  slug: 'scheduleList',
+  labels: { singular: 'Schedule (live list of events)', plural: 'Schedules' },
+  fields: headingOnly('Heading (optional)', 'The events themselves are managed under "Schedule / Events" in the left menu.'),
+}
+const PassesBlock: Block = {
+  slug: 'passesList',
+  labels: { singular: 'Passes (live list of passes)', plural: 'Passes lists' },
+  fields: headingOnly('Heading (optional)', 'The passes themselves are managed under "Passes" in the left menu.'),
+}
+const SponsorsBlock: Block = {
+  slug: 'sponsorsList',
+  labels: { singular: 'Sponsors (live logos by tier)', plural: 'Sponsors lists' },
+  fields: headingOnly('Heading (optional)', 'The logos themselves are managed under "Sponsors" in the left menu.'),
+}
+const ContactFormBlock: Block = {
+  slug: 'contactForm',
+  labels: { singular: 'Contact form + details', plural: 'Contact forms' },
+  fields: headingOnly('Title above the contact details', 'Email, phone and address come from Site Settings.'),
+}
+const NotifyFormBlock: Block = {
+  slug: 'notifyForm',
+  labels: { singular: 'Film submissions (notify form / open button)', plural: 'Film submissions blocks' },
+  fields: [
+    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'The artwork. Leave empty for the default "Opening soon" graphic.' } },
+    { name: 'soonText', type: 'textarea', label: 'Text while "opening soon"', defaultValue: 'Submissions are opening soon. Leave your details and we will email you the moment they open.' },
+    { name: 'openText', type: 'textarea', label: 'Text once open', defaultValue: 'Submissions are open. Send us your film or television project.' },
+    { name: 'heading', type: 'text', label: 'Form heading', defaultValue: 'Get notified when submissions open', admin: { description: 'Open or close submissions in Site Settings → Film submissions.' } },
+  ],
+}
+const MonologueFormBlock: Block = {
+  slug: 'monologueForm',
+  labels: { singular: 'Monologue Slam signup form', plural: 'Monologue Slam forms' },
+  fields: [
+    { name: 'sideHeading', type: 'text', label: 'Side panel heading', defaultValue: 'How it works' },
+    { name: 'sideText', type: 'textarea', label: 'Side panel text', admin: { description: 'Press Enter twice for a new paragraph. Open or close signups in Site Settings → Monologue Slam.' } },
+  ],
+}
+
 const TeamGridBlock: Block = {
   slug: 'teamGrid',
   labels: { singular: 'Team photos', plural: 'Team photo grids' },
@@ -150,7 +193,7 @@ export const Pages: CollectionConfig = {
     {
       name: 'sections',
       type: 'blocks',
-      blocks: [TextBlock, ImageBlock, ImageTextBlock, CardGridBlock, TeamGridBlock, GuestGridBlock, CtaBlock],
+      blocks: [TextBlock, ImageBlock, ImageTextBlock, CardGridBlock, TeamGridBlock, GuestGridBlock, ScheduleBlock, PassesBlock, SponsorsBlock, ContactFormBlock, NotifyFormBlock, MonologueFormBlock, CtaBlock],
     },
   ],
 }

@@ -408,3 +408,15 @@ a.ci-row:hover { color: var(--cyan); }
 .gcard-more { display: flex; align-items: center; justify-content: center; text-align: center; background: rgba(0, 0, 0, .55); border-style: dashed; }
 .gcard-more span { font-family: var(--head); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--cyan); padding: 0 14px; text-shadow: 0 0 10px rgba(0, 240, 255, .5); }
 @media (max-width: 760px) { .gcard-more span { font-size: 3.6vw; padding: 0 2vw; } }
+
+/* More than 3 guests: the row scrolls right-to-left by itself, with faded ends */
+.guest-marquee { container-type: inline-size; overflow: hidden; padding: 6px 0; min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); }
+.gm-track { display: flex; width: max-content; animation: gm-scroll var(--dur, 24s) linear infinite; }
+.guest-marquee:hover .gm-track { animation-play-state: paused; }
+.gm-item { flex: 0 0 auto; width: calc((100cqw - 34px) / 3); margin-right: 17px; }
+.gm-item .gcard { width: 100%; }
+@keyframes gm-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 760px) { .gm-item { width: 27vw; margin-right: 3vw; } }
+@media (prefers-reduced-motion: reduce) { .gm-track { animation: none; } .guest-marquee { overflow-x: auto; } }

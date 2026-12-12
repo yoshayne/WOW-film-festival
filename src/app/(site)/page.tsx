@@ -42,24 +42,16 @@ export default async function Home() {
   const heroBg = mediaUrl(h.heroImage, 'wide', '/brand/hero-camera.webp')
   const colBg = mediaUrl(h.columbiaImage, 'wide', '/brand/columbia-skyline.webp')
   const cats = h.categories?.length ? h.categories : DEFAULT_CATS
-  // Guests picked in Home Page → Featured guests come first; the rest of the 3 spots are filled with guests ticked "Featured", in the order they were added.
+  // Every guest is a featured guest. Guests picked in Home Page → Featured guests come first, then the rest in the order they were added.
   const guests: any[] = (h.featuredGuests ?? []).filter((g: any) => typeof g === 'object')
-  if (guests.length < 3) {
-    try {
-      const more = await payload.find({
-        collection: 'guests',
-        where: { featured: { equals: true } },
-        sort: 'createdAt', // oldest first, so a newly added guest fills the next empty spot
-        limit: 6,
-        depth: 1,
-      })
-      for (const g of more.docs as any[]) {
-        if (guests.length >= 3) break
-        if (!guests.some((x) => x.id === g.id)) guests.push(g)
-      }
-    } catch {}
-  }
-  const shownGuests = guests.slice(0, 3)
+  try {
+    const all = await payload.find({ collection: 'guests', sort: 'createdAt', limit: 60, depth: 1 })
+    for (const g of all.docs as any[]) {
+      if (!guests.some((x) => x.id === g.id)) guests.push(g)
+    }
+  } catch {}
+  const shownGuests = guests
+  const scrolling = shownGuests.length > 3 // more than 3 guests → the row glides on its own
   const emptySlots = Math.max(0, 3 - shownGuests.length) // kept as blank space so the row keeps its layout
   const ticketUrl = settings?.ticketUrl || '/passes'
 
@@ -118,6 +110,14 @@ export default async function Home() {
               <ArrowRight />
             </SmartLink>
           </div>
+          {scrolling ? (
+            <div className="guest-marquee" style={{ ['--dur' as any]: `${shownGuests.length * 6}s` }}>
+              <div className="gm-track">
+                {shownGuests.map((g) => <div className="gm-item" key={g.id}><GuestCard guest={g} /></div>)}
+                {shownGuests.map((g) => <div className="gm-item" key={`dup-${g.id}`} aria-hidden="true" {...({ inert: true } as any)}><GuestCard guest={g} /></div>)}
+              </div>
+            </div>
+          ) : (
           <Scroller>
             {shownGuests.map((g) => <GuestCard key={g.id} guest={g} />)}
             {shownGuests.length === 0 ? <p className="guests-soon">Guests will be announced soon.</p> : null}
@@ -126,6 +126,7 @@ export default async function Home() {
             ) : null}
             {shownGuests.length > 0 ? Array.from({ length: Math.max(0, emptySlots - 1) }, (_, i) => <div key={`space-${i}`} className="gcard-spacer" aria-hidden="true" />) : null}
           </Scroller>
+          )}
         </div>
       </section>
 

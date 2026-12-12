@@ -453,7 +453,7 @@ export interface Guest {
    */
   year?: number | null;
   /**
-   * Show on the home page (up to 3 spots; guests picked in Home Page → Featured guests come first).
+   * Every guest now appears on the home page. (Guests picked in Home Page → Featured guests come first.) With more than 3 guests the row scrolls by itself.
    */
   featured?: boolean | null;
   /**

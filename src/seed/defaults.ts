@@ -1,4 +1,5 @@
 import type { Payload } from 'payload'
+import path from 'node:path'
 import { doc, h2, p, ul } from './lexical'
 
 // Starter pages, adapted from the existing wsofestival.com site for the 2027 TV & Film festival.
@@ -399,5 +400,93 @@ export async function seedFunctionalPages(payload: Payload) {
     payload.logger.info('Editable pages created for Schedule, Passes, Sponsors, Guests, Contact, Film Submissions and Monologue Slam.')
   } catch {
     payload.logger.warn('Editable built-in pages were not created this time; will retry on the next start.')
+  }
+}
+
+const POSTERS = [
+  { key: 'festival', file: 'festival-poster.webp', alt: 'WSO TV & Film Festival, April 22 to 25, 2027, Columbia, SC. Join us for screenings, master classes, workshops, celebrity and industry panels, the WSO Honors Awards Ceremony, an opening night networking party, the Monologue Slam competition and Shoot Your Shot (pitch your project, open casting call).' },
+  { key: 'monologue', file: 'monologue-slam-poster.webp', alt: 'The WSO Monologue Slam, a competition for actors. Submit a self-tape up to 3 minutes (comedy, drama or poetry), a headshot or recent photo, and a résumé or brief bio. Top 12 finalists perform live in front of an audience and judges. Top 4 finalists receive awards, with one grand prize winner announced at the WSO Honors Awards Ceremony. Prizes: cash prizes, juried awards, a professional photoshoot, a professionally produced acting reel and an exclusive one-on-one with a casting director.' },
+  { key: 'sponsor', file: 'sponsor-poster.webp', alt: 'Partner with purpose. Sponsor the story. Maximize your visibility with a reach of over 20,000 regional consumers, creatives and industry professionals. Make powerful connections. Create lasting impact. Become a sponsor of the WSO TV & Film Festival, April 22 to 25, 2027, Columbia, SC.' },
+  { key: 'donate', file: 'donate-poster.webp', alt: 'Donate to the next generation of storytellers. Scan the QR code to donate. Donations support the next generation of storytellers and the production of the WSO TV & Film Festival.' },
+  { key: 'submissions', file: 'submissions-open-poster.webp', alt: 'Submissions open for the WSO TV & Film Festival, April 22 to 25, 2027. Early deadline December 15 to January 14, regular January 15 to February 19, late February 20 to March 6.' },
+] as const
+
+async function posterMedia(payload: Payload, key: (typeof POSTERS)[number]['key']): Promise<any | null> {
+  const poster = POSTERS.find((x) => x.key === key)!
+  try {
+    const found = await payload.find({ collection: 'media', where: { filename: { equals: poster.file } }, limit: 1, depth: 0 })
+    if (found.docs[0]) return found.docs[0]
+    return await payload.create({
+      collection: 'media',
+      data: { alt: poster.alt } as any,
+      filePath: path.resolve(process.cwd(), 'public', 'brand', poster.file),
+    })
+  } catch {
+    return null
+  }
+}
+
+/** One time: puts the 2027 poster graphics on the Monologue Slam, Sponsors and About pages, and creates a Donate page. */
+export async function addPosters(payload: Payload) {
+  try {
+    const settings: any = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const applied: string = settings?.appliedPatches || ''
+    if (applied.includes('posters-2027')) return
+    if (!applied.includes('functional-pages')) return // wait until the built-in pages exist
+
+    const img = async (key: any) => {
+      const m = await posterMedia(payload, key)
+      return m ? { blockType: 'image', image: m.id, width: 'narrow' } : null
+    }
+    const addToTop = async (slug: string, key: any) => {
+      const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: slug } }, limit: 1, depth: 0 })).docs[0]
+      if (!page) return
+      const block = await img(key)
+      if (!block) return
+      const sections = [block, ...(page.sections ?? [])]
+      await payload.update({ collection: 'pages', id: page.id, data: { sections, _status: 'published' } as any, draft: false })
+    }
+    await addToTop('monologue-slam', 'monologue')
+    await addToTop('sponsors', 'sponsor')
+    await addToTop('about', 'festival')
+
+    const hasDonate = (await payload.find({ collection: 'pages', where: { slug: { equals: 'donate' } }, limit: 1, depth: 0 })).docs.length > 0
+    if (!hasDonate) {
+      const block = await img('donate')
+      await payload.create({
+        collection: 'pages',
+        data: {
+          slug: 'donate',
+          title: 'Donate',
+          intro: 'Support the next generation of storytellers and help us deliver an unforgettable festival.',
+          sections: [
+            ...(block ? [block] : []),
+            { blockType: 'cta', heading: 'Donate today', text: 'Scan the code above, or use the button to give online.', label: 'Donate today', url: 'https://www.paypal.com/donate/?hosted_button_id=8JY5CZSWZBYPC' },
+          ],
+          _status: 'published',
+        } as any,
+        draft: false,
+      })
+    }
+
+    // The "Make a donation" card on Get Involved now opens the Donate page.
+    const gi: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'get-involved' } }, limit: 1, depth: 0 })).docs[0]
+    if (gi) {
+      let changed = false
+      const sections = (gi.sections ?? []).map((b: any) =>
+        b.blockType !== 'cardGrid' ? b : {
+          ...b,
+          cards: (b.cards ?? []).map((c: any) => {
+            if (c.title === 'Make a donation' && String(c.url).includes('paypal.com')) { changed = true; return { ...c, url: '/donate' } }
+            return c
+          }),
+        })
+      if (changed) await payload.update({ collection: 'pages', id: gi.id, data: { sections, _status: 'published' } as any, draft: false })
+    }
+
+    await payload.updateGlobal({ slug: 'site-settings', data: { appliedPatches: `${applied} posters-2027`.trim() } as any })
+    payload.logger.info('2027 posters added to Monologue Slam, Sponsors, About and Donate pages.')
+  } catch (e) {
+    payload.logger.warn('Posters were not added this time; will retry on the next start.')
   }
 }

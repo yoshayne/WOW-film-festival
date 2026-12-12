@@ -145,7 +145,7 @@
 .prose ul, .prose ol { padding-left: 1.2em; }
 .fig { margin: 0; } .fig img { width: 100%; border-radius: 14px; }
 .fig figcaption { margin-top: 8px; font-size: 16px; opacity: .75; }
-.fig.narrow { max-width: 560px; } .fig.wide { max-width: 100%; }
+.fig.narrow { max-width: 760px; margin-inline: auto; } .fig.wide { max-width: 100%; }
 .img-text { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 .img-text.right .it-img { order: 2; }
 .img-text img { width: 100%; border-radius: 14px; border: 2px solid rgba(0,240,255,.35); }
@@ -420,3 +420,13 @@ a.ci-row:hover { color: var(--cyan); }
 @keyframes gm-scroll { to { transform: translateX(-50%); } }
 @media (max-width: 760px) { .gm-item { width: 27vw; margin-right: 3vw; } }
 @media (prefers-reduced-motion: reduce) { .gm-track { animation: none; } .guest-marquee { overflow-x: auto; } }
+
+/* submission deadlines (film submissions page, when open) */
+.deadlines-h { font-family: var(--body); font-size: 26px; margin: 30px 0 12px; }
+.deadlines { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.deadlines li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(0,0,0,.45); border: 2px solid var(--cyan); font-size: 20px; }
+.deadlines strong { font-family: var(--head); text-transform: uppercase; letter-spacing: .04em; }
+.deadlines .dl-early { border-color: #b6ff3b; } .deadlines .dl-early strong { color: #b6ff3b; }
+.deadlines .dl-late { border-color: #ff3d9a; } .deadlines .dl-late strong { color: #ff3d9a; }
+.deadlines .dl-regular strong { color: var(--cyan); }
+.deadlines-cat { margin: 16px 0 0; font-size: 17px; opacity: .8; line-height: 1.5; }

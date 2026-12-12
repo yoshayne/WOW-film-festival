@@ -1,5 +1,5 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { getClient, mediaUrl } from '../lib'
+import { getClient, mediaUrl, submissionsOpen } from '../lib'
 import { GuestCard } from './GuestCard'
 import { SmartLink } from './SmartLink'
 import { ScheduleSection } from './sections/ScheduleSection'
@@ -35,6 +35,13 @@ async function GuestGrid({ block }: { block: any }) {
 
 export async function Blocks({ blocks, searchParams }: { blocks?: any[] | null; searchParams?: Record<string, string | undefined> }) {
   if (!blocks?.length) return null
+  // Cards that point to the Film Submissions page say "Submit your film" once submissions are open.
+  let subsOpen = false
+  if (blocks.some((b) => b.blockType === 'cardGrid')) {
+    try {
+      subsOpen = submissionsOpen(await (await getClient()).findGlobal({ slug: 'site-settings' }))
+    } catch {}
+  }
   return (
     <>
       {blocks.map((b, i) => {
@@ -102,7 +109,7 @@ export async function Blocks({ blocks, searchParams }: { blocks?: any[] | null; 
                       {c.tag ? <span className="card-tag">{c.tag}</span> : null}
                       <h3>{c.title}</h3>
                       {c.text ? <p>{c.text}</p> : null}
-                      {c.url && c.label ? <SmartLink href={c.url} className="btn btn-line btn-sm">{c.label}</SmartLink> : null}
+                      {c.url && c.label ? <SmartLink href={c.url} className="btn btn-line btn-sm">{subsOpen && c.url === '/film-submissions' ? 'Submit your film' : c.label}</SmartLink> : null}
                     </article>
                   ))}
                 </div>

@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react'
-import { getClient, mediaUrl } from '../../lib'
+import { getClient, mediaUrl, submissionsOpen } from '../../lib'
 import { SubmissionNotifyForm } from '../SubmissionNotifyForm'
 
 const DEADLINES = [
@@ -14,7 +14,7 @@ export async function NotifySection({ block }: { block?: any }) {
     s = await (await getClient()).findGlobal({ slug: 'site-settings' })
   } catch {}
   const openUrl: string = (s?.submissionsUrl || '').trim()
-  const isOpen = Boolean(openUrl)
+  const isOpen = submissionsOpen(s)
   const art = mediaUrl(block?.image, 'wide', isOpen ? '/brand/submissions-open-poster.webp' : '/brand/film-submissions-soon.webp')
   const lead = isOpen
     ? block?.openText || 'Submissions are open. Send us your film or television project.'

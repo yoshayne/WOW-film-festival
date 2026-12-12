@@ -44,6 +44,13 @@ export const DEFAULT_NAV = [
 const SITE_NAME = 'WSO TV & Film Festival'
 export const SITE_URL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/+$/, '')
 
+/** True when a submission link is saved and (if an opening day is set) that day has arrived. */
+export function submissionsOpen(settings: any): boolean {
+  if (!String(settings?.submissionsUrl || '').trim()) return false
+  const d = settings?.submissionsOpenDate
+  return !d || new Date(d).getTime() <= Date.now()
+}
+
 /** The address the visitor is actually using (wsofestival.com, the Railway URL, ...). Falls back to SITE_URL. */
 export async function getOrigin(): Promise<string> {
   try {
@@ -60,6 +67,7 @@ export async function getOrigin(): Promise<string> {
 
 /** Default share pictures shipped with the site (1200x630). Staff can override them in the admin. */
 export const DEFAULT_SHARE_IMAGE = '/brand/share-home.jpg'
+export const SHARE_IMAGE_SUBMISSIONS_OPEN = '/brand/share-film-submissions-open.jpg'
 export const SHARE_IMAGE_BY_SLUG: Record<string, string> = {
   'film-submissions': '/brand/share-film-submissions.jpg',
 }

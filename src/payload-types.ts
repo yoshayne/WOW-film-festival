@@ -1264,9 +1264,13 @@ export interface SiteSetting {
    */
   passesNote?: string | null;
   /**
-   * Leave EMPTY while submissions are "opening soon" (the page shows the notify form). Paste your FilmFreeway link here when submissions open and the page switches to a Submit button.
+   * Leave EMPTY while submissions are "opening soon" (the page shows the notify form). Paste your FilmFreeway link here and the page switches to the "Submissions open" poster, the deadlines and a Submit button.
    */
   submissionsUrl?: string | null;
+  /**
+   * Optional. Paste the link now and set the day submissions open (e.g. Dec 15). Until that day the page keeps showing "opening soon"; then it switches by itself. Leave empty to open as soon as a link is saved.
+   */
+  submissionsOpenDate?: string | null;
   /**
    * Untick to close signups. The page then says entries are closed.
    */
@@ -1373,6 +1377,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   passesIntro?: T;
   passesNote?: T;
   submissionsUrl?: T;
+  submissionsOpenDate?: T;
   monologueOpen?: T;
   appliedPatches?: T;
   contentSeeded?: T;

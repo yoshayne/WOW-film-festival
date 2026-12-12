@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
-import { getClient, mediaUrl, shareMetadata, SHARE_IMAGE_BY_SLUG } from '../../../lib'
+import { getClient, mediaUrl, shareMetadata, SHARE_IMAGE_BY_SLUG, SHARE_IMAGE_SUBMISSIONS_OPEN, submissionsOpen } from '../../../lib'
 import { PageView } from '../../../components/PageView'
 import { functionalPages } from '../../../seed/defaults'
 
@@ -33,10 +33,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const page = await getPage(slug, (await draftMode()).isEnabled)
   if (!page) return { title: 'WSO TV & Film Festival' }
+  let fallbackImage = SHARE_IMAGE_BY_SLUG[slug]
+  if (slug === 'film-submissions') {
+    try {
+      if (submissionsOpen(await (await getClient()).findGlobal({ slug: 'site-settings' }))) fallbackImage = SHARE_IMAGE_SUBMISSIONS_OPEN
+    } catch {}
+  }
   return shareMetadata({
     title: `${page.title} – WSO TV & Film Festival`,
     description: page.shareDescription || page.intro || 'WSO TV & Film Festival · April 22–25, 2027 · Columbia, South Carolina',
-    image: mediaUrl(page.shareImage) || SHARE_IMAGE_BY_SLUG[slug],
+    image: mediaUrl(page.shareImage) || fallbackImage,
     path: `/${slug}`,
   })
 }

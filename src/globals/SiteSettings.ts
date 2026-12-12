@@ -30,7 +30,16 @@ export const SiteSettings: GlobalConfig = {
           name: 'submissionsUrl',
           type: 'text',
           label: 'Submission link (when open)',
-          admin: { description: 'Leave EMPTY while submissions are "opening soon" (the page shows the notify form). Paste your FilmFreeway link here when submissions open and the page switches to a Submit button.' },
+          admin: { description: 'Leave EMPTY while submissions are "opening soon" (the page shows the notify form). Paste your FilmFreeway link here and the page switches to the "Submissions open" poster, the deadlines and a Submit button.' },
+        },
+        {
+          name: 'submissionsOpenDate',
+          type: 'date',
+          label: 'Opens on (optional)',
+          admin: {
+            date: { pickerAppearance: 'dayOnly', displayFormat: 'MMM d, yyyy' },
+            description: 'Optional. Paste the link now and set the day submissions open (e.g. Dec 15). Until that day the page keeps showing "opening soon"; then it switches by itself. Leave empty to open as soon as a link is saved.',
+          },
         },
       ],
     },

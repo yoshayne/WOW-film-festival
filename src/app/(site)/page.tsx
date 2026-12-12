@@ -28,14 +28,14 @@ export default async function Home() {
   const heroBg = mediaUrl(h.heroImage, 'wide', '/brand/hero-camera.webp')
   const colBg = mediaUrl(h.columbiaImage, 'wide', '/brand/columbia-skyline.webp')
   const cats = h.categories?.length ? h.categories : DEFAULT_CATS
-  // Guests picked in Home Page → Featured guests come first; the rest of the 3 spots are filled with guests ticked "Featured".
+  // Guests picked in Home Page → Featured guests come first; the rest of the 3 spots are filled with guests ticked "Featured", in the order they were added.
   const guests: any[] = (h.featuredGuests ?? []).filter((g: any) => typeof g === 'object')
   if (guests.length < 3) {
     try {
       const more = await payload.find({
         collection: 'guests',
         where: { featured: { equals: true } },
-        sort: '-updatedAt',
+        sort: 'createdAt', // oldest first, so a newly added guest fills the next empty spot
         limit: 6,
         depth: 1,
       })
@@ -45,7 +45,8 @@ export default async function Home() {
       }
     } catch {}
   }
-  const slots = [0, 1, 2].map((i) => guests[i] ?? null)
+  const shownGuests = guests.slice(0, 3)
+  const emptySlots = Math.max(0, 3 - shownGuests.length) // kept as blank space so the row keeps its layout
   const ticketUrl = settings?.ticketUrl || '/passes'
 
   let sponsors: any[] = []
@@ -104,7 +105,9 @@ export default async function Home() {
             </SmartLink>
           </div>
           <Scroller>
-            {slots.map((g, i) => <GuestCard key={g?.id ?? `empty-${i}`} guest={g} />)}
+            {shownGuests.map((g) => <GuestCard key={g.id} guest={g} />)}
+            {shownGuests.length === 0 ? <p className="guests-soon">Guests will be announced soon.</p> : null}
+            {shownGuests.length > 0 ? Array.from({ length: emptySlots }, (_, i) => <div key={`space-${i}`} className="gcard-spacer" aria-hidden="true" />) : null}
           </Scroller>
         </div>
       </section>

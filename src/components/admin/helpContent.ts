@@ -63,7 +63,7 @@ export const TOPICS: Topic[] = [
     steps: [
       'Click "Guests" → "Create New".',
       'Enter the name, role/title, photo and bio.',
-      'Tick "Featured" to show them on the home page (three spots, newest first).',
+      'Tick "Featured" to show them on the home page (three spots, filled in the order guests were added; empty spots stay blank until you add someone).',
       'To choose exactly who appears and in what order, use Home Page → Featured guests.',
       'Save.',
     ],

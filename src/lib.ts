@@ -37,3 +37,31 @@ export const DEFAULT_NAV = [
   },
   { label: 'Contact', url: '/contact' },
 ]
+
+const SITE_NAME = 'WSO TV & Film Festival'
+export const SITE_URL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/+$/, '')
+
+/** Default share pictures shipped with the site (1200x630). Staff can override them in the admin. */
+export const DEFAULT_SHARE_IMAGE = '/brand/share-home.jpg'
+export const SHARE_IMAGE_BY_SLUG: Record<string, string> = {
+  'film-submissions': '/brand/share-film-submissions.jpg',
+}
+
+/** The tags that control how a link looks when it is shared (Facebook, iMessage, WhatsApp, LinkedIn, X...). */
+export function shareMetadata({ title, description, image, path }: { title: string; description: string; image?: string; path: string }) {
+  const img = image || DEFAULT_SHARE_IMAGE
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: 'website' as const,
+      siteName: SITE_NAME,
+      title,
+      description,
+      url: path,
+      images: [{ url: img, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: 'summary_large_image' as const, title, description, images: [img] },
+  }
+}

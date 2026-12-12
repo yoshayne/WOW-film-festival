@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarDays, Ticket } from 'lucide-react'
-import { getClient, mediaUrl } from '../../lib'
+import type { Metadata } from 'next'
+import { getClient, mediaUrl, shareMetadata } from '../../lib'
 import { SmartLink } from '../../components/Blocks'
 import { GuestCard } from '../../components/GuestCard'
 import { CategoryStrip } from '../../components/CategoryStrip'
@@ -14,6 +15,19 @@ const DEFAULT_CATS = [
   { label: 'Workshops', icon: 'workshops' },
   { label: 'Competitions', icon: 'competitions' },
 ]
+
+export async function generateMetadata(): Promise<Metadata> {
+  let h: any = {}
+  try {
+    h = await (await getClient()).findGlobal({ slug: 'home-page', depth: 1 })
+  } catch {}
+  return shareMetadata({
+    title: 'WSO TV & Film Festival – Columbia, SC · April 22–25, 2027',
+    description: h?.shareDescription || h?.tagline || 'A celebration of film, television and creative storytelling. Columbia, South Carolina.',
+    image: mediaUrl(h?.shareImage, undefined, undefined),
+    path: '/',
+  })
+}
 
 export default async function Home() {
   const payload = await getClient()

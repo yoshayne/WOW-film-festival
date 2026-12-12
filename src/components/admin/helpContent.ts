@@ -151,6 +151,18 @@ export const TOPICS: Topic[] = [
     ],
   },
   {
+    id: 'share-image',
+    title: 'Change the picture shown when a link is shared',
+    summary: 'When someone posts a link to the site on Facebook, WhatsApp, iMessage or LinkedIn, a preview picture and short text appear. Every page can have its own.',
+    steps: [
+      'Open the page (Pages → the page), or Home Page for the home page.',
+      'Open the "Sharing" section.',
+      'Under Share image click "Create New" and upload a picture, 1200 × 630 pixels (wide) works best.',
+      'Optionally type a short Share description. Save or Publish.',
+    ],
+    tip: 'When film submissions open, replace the Film Submissions page image, since the default one says "Opening soon". Facebook and others remember old previews: paste the link into the Facebook Sharing Debugger and click "Scrape Again" to refresh it.',
+  },
+  {
     id: 'undo',
     title: 'Undo a mistake',
     summary: 'Pages keep their history.',

@@ -191,6 +191,15 @@ export const Pages: CollectionConfig = {
     },
     { name: 'intro', type: 'textarea', admin: { description: 'Optional short line shown under the title.' } },
     {
+      type: 'collapsible',
+      label: 'Sharing (link preview on Facebook, iMessage, WhatsApp…)',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'shareImage', type: 'upload', relationTo: 'media', admin: { description: 'The picture shown when someone shares this page. 1200 × 630 pixels works best. Leave empty to use the default.' } },
+        { name: 'shareDescription', type: 'textarea', admin: { description: 'Optional. The short line shown with it. Leave empty to use the intro.' } },
+      ],
+    },
+    {
       name: 'sections',
       type: 'blocks',
       blocks: [TextBlock, ImageBlock, ImageTextBlock, CardGridBlock, TeamGridBlock, GuestGridBlock, ScheduleBlock, PassesBlock, SponsorsBlock, ContactFormBlock, NotifyFormBlock, MonologueFormBlock, CtaBlock],

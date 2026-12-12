@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { draftMode } from 'next/headers'
 import type { Metadata } from 'next'
-import { getClient } from '../../../lib'
+import { getClient, mediaUrl, shareMetadata, SHARE_IMAGE_BY_SLUG } from '../../../lib'
 import { PageView } from '../../../components/PageView'
 import { functionalPages } from '../../../seed/defaults'
 
@@ -32,7 +32,13 @@ async function getPage(slug: string, preview = false) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const page = await getPage(slug, (await draftMode()).isEnabled)
-  return { title: page ? `${page.title} – WSO TV & Film Festival` : 'WSO TV & Film Festival' }
+  if (!page) return { title: 'WSO TV & Film Festival' }
+  return shareMetadata({
+    title: `${page.title} – WSO TV & Film Festival`,
+    description: page.shareDescription || page.intro || 'WSO TV & Film Festival · April 22–25, 2027 · Columbia, South Carolina',
+    image: mediaUrl(page.shareImage) || SHARE_IMAGE_BY_SLUG[slug],
+    path: `/${slug}`,
+  })
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | undefined>> }) {

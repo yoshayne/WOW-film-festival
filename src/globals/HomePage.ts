@@ -9,6 +9,15 @@ export const HomePage: GlobalConfig = {
   fields: [
     {
       type: 'collapsible',
+      label: 'Sharing (link preview on Facebook, iMessage, WhatsApp…)',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'shareImage', type: 'upload', relationTo: 'media', admin: { description: 'The picture shown when someone shares the home page link. 1200 × 630 pixels works best. Leave empty to use the default.' } },
+        { name: 'shareDescription', type: 'textarea', admin: { description: 'Optional. The short line shown with it. Leave empty to use the tagline.' } },
+      ],
+    },
+    {
+      type: 'collapsible',
       label: 'Hero (top section)',
       admin: { initCollapsed: false },
       fields: [

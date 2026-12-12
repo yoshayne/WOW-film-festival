@@ -156,6 +156,14 @@ export interface Page {
    * Optional short line shown under the title.
    */
   intro?: string | null;
+  /**
+   * The picture shown when someone shares this page. 1200 × 630 pixels works best. Leave empty to use the default.
+   */
+  shareImage?: (number | null) | Media;
+  /**
+   * Optional. The short line shown with it. Leave empty to use the intro.
+   */
+  shareDescription?: string | null;
   sections?:
     | (
         | {
@@ -782,6 +790,8 @@ export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   intro?: T;
+  shareImage?: T;
+  shareDescription?: T;
   sections?:
     | T
     | {
@@ -1170,6 +1180,14 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface HomePage {
   id: number;
   /**
+   * The picture shown when someone shares the home page link. 1200 × 630 pixels works best. Leave empty to use the default.
+   */
+  shareImage?: (number | null) | Media;
+  /**
+   * Optional. The short line shown with it. Leave empty to use the tagline.
+   */
+  shareDescription?: string | null;
+  /**
    * Background image. Leave empty to use the default camera image.
    */
   heroImage?: (number | null) | Media;
@@ -1309,6 +1327,8 @@ export interface SiteSetting {
  * via the `definition` "home-page_select".
  */
 export interface HomePageSelect<T extends boolean = true> {
+  shareImage?: T;
+  shareDescription?: T;
   heroImage?: T;
   eyebrow?: T;
   festivalWord?: T;

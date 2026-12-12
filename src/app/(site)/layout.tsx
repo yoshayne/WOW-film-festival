@@ -5,13 +5,20 @@ import '@fontsource-variable/source-sans-3'
 import './globals.css'
 import { Header } from '../../components/Header'
 import { Footer } from '../../components/Footer'
-import { DEFAULT_NAV, getClient } from '../../lib'
+import { DEFAULT_NAV, DEFAULT_SHARE_IMAGE, SITE_URL, getClient } from '../../lib'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'WSO TV & Film Festival – Columbia, SC',
   description: 'A celebration of film, television and creative storytelling. Columbia, South Carolina.',
+  openGraph: {
+    type: 'website',
+    siteName: 'WSO TV & Film Festival',
+    images: [{ url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630 }],
+  },
+  twitter: { card: 'summary_large_image', images: [DEFAULT_SHARE_IMAGE] },
 }
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {

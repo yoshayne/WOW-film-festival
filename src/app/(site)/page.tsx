@@ -121,7 +121,10 @@ export default async function Home() {
           <Scroller>
             {shownGuests.map((g) => <GuestCard key={g.id} guest={g} />)}
             {shownGuests.length === 0 ? <p className="guests-soon">Guests will be announced soon.</p> : null}
-            {shownGuests.length > 0 ? Array.from({ length: emptySlots }, (_, i) => <div key={`space-${i}`} className="gcard-spacer" aria-hidden="true" />) : null}
+            {shownGuests.length > 0 && emptySlots > 0 ? (
+              <div className="gcard gcard-more"><span>More to come…</span></div>
+            ) : null}
+            {shownGuests.length > 0 ? Array.from({ length: Math.max(0, emptySlots - 1) }, (_, i) => <div key={`space-${i}`} className="gcard-spacer" aria-hidden="true" />) : null}
           </Scroller>
         </div>
       </section>

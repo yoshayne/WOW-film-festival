@@ -403,3 +403,8 @@ a.ci-row:hover { color: var(--cyan); }
 .gcard-spacer { min-height: 1px; }
 .guests-soon { grid-column: 1 / -1; margin: 0; font-size: 20px; opacity: .8; }
 @media (max-width: 760px) { .gcard-spacer { display: none; } }
+
+/* "More to come" box that holds the first open guest slot */
+.gcard-more { display: flex; align-items: center; justify-content: center; text-align: center; background: rgba(0, 0, 0, .55); border-style: dashed; }
+.gcard-more span { font-family: var(--head); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--cyan); padding: 0 14px; text-shadow: 0 0 10px rgba(0, 240, 255, .5); }
+@media (max-width: 760px) { .gcard-more span { font-size: 3.6vw; padding: 0 2vw; } }

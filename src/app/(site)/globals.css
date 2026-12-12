@@ -430,3 +430,7 @@ a.ci-row:hover { color: var(--cyan); }
 .deadlines .dl-late { border-color: #ff3d9a; } .deadlines .dl-late strong { color: #ff3d9a; }
 .deadlines .dl-regular strong { color: var(--cyan); }
 .deadlines-cat { margin: 16px 0 0; font-size: 17px; opacity: .8; line-height: 1.5; }
+
+/* home sponsor strip: logos keep their original colours on tiles */
+.sponsors-strip .sp-tile { --h: 56px; --w: 150px; }
+@media (max-width: 760px) { .sponsors-strip .sp-tile { --w: 30%; --h: 44px; } }

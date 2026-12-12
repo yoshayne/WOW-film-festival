@@ -4,6 +4,7 @@ import { getClient, mediaUrl, shareMetadata, submissionsOpen } from '../../lib'
 import { SmartLink } from '../../components/Blocks'
 import { GuestCard } from '../../components/GuestCard'
 import { CategoryStrip } from '../../components/CategoryStrip'
+import { BannerRotator } from '../../components/BannerRotator'
 import { Scroller } from '../../components/Scroller'
 import { SponsorTile } from '../../components/SponsorTile'
 
@@ -55,6 +56,20 @@ export default async function Home() {
   const emptySlots = Math.max(0, 3 - shownGuests.length) // kept as blank space so the row keeps its layout
   const ticketUrl = settings?.ticketUrl || '/passes'
   const subsOpen = submissionsOpen(settings)
+  // Banner messages fade in and out. Deadlines that have already passed drop out by themselves.
+  const DEADLINES: { label: string; end: string }[] = [
+    { label: 'Early deadline · Dec 15 – Jan 14', end: '2027-01-14T23:59:59' },
+    { label: 'Regular deadline · Jan 15 – Feb 19', end: '2027-02-19T23:59:59' },
+    { label: 'Late deadline · Feb 20 – Mar 6', end: '2027-03-06T23:59:59' },
+  ]
+  const bannerMessages: string[] = subsOpen
+    ? [v(h.bannerOpenText, 'Submissions are open!'), ...DEADLINES.filter((d) => new Date(d.end).getTime() > Date.now()).map((d) => d.label)]
+    : [
+        v(h.bannerSoonText, 'Film submissions are opening soon.'),
+        ...(settings?.submissionsOpenDate && new Date(settings.submissionsOpenDate).getTime() > Date.now()
+          ? [`Opens ${new Date(settings.submissionsOpenDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}`]
+          : ['Leave your details and we will tell you the moment they open']),
+      ]
 
   let sponsors: any[] = []
   if (h.showSponsors !== false) {
@@ -103,12 +118,8 @@ export default async function Home() {
       {h.showSubmissionsBanner !== false ? (
         <SmartLink href="/film-submissions" className="sub-banner">
           <span className="wrap sub-banner-in">
-            <span className="sub-banner-text">
-              {subsOpen
-                ? v(h.bannerOpenText, 'Submissions are open! Early deadline Jan 14.')
-                : v(h.bannerSoonText, 'Film submissions are opening soon.')}
-            </span>
-            <span className="sub-banner-cta">{subsOpen ? 'Submit your film' : 'Get notified'}<ArrowRight /></span>
+            <BannerRotator messages={bannerMessages} />
+            <span className="sub-banner-cta">{subsOpen ? 'Submit here' : 'Get notified here'}<ArrowRight /></span>
           </span>
         </SmartLink>
       ) : null}

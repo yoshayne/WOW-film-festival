@@ -1230,7 +1230,7 @@ export interface HomePage {
    */
   bannerSoonText?: string | null;
   /**
-   * Leave empty for: Submissions are open! Early deadline Jan 14.
+   * Leave empty for: Submissions are open! The deadline dates then fade in after it by themselves, and drop off once they have passed.
    */
   bannerOpenText?: string | null;
   guestsHeading?: string | null;

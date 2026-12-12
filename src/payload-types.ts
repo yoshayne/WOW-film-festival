@@ -1221,6 +1221,18 @@ export interface HomePage {
         id?: string | null;
       }[]
     | null;
+  /**
+   * A band under the top picture that leads to the Film Submissions page. It changes by itself when submissions open (see Site Settings → Film submissions).
+   */
+  showSubmissionsBanner?: boolean | null;
+  /**
+   * Leave empty for: Film submissions are opening soon.
+   */
+  bannerSoonText?: string | null;
+  /**
+   * Leave empty for: Submissions are open! Early deadline Jan 14.
+   */
+  bannerOpenText?: string | null;
   guestsHeading?: string | null;
   guestsText?: string | null;
   guestsButtonLabel?: string | null;
@@ -1352,6 +1364,9 @@ export interface HomePageSelect<T extends boolean = true> {
         highlighted?: T;
         id?: T;
       };
+  showSubmissionsBanner?: T;
+  bannerSoonText?: T;
+  bannerOpenText?: T;
   guestsHeading?: T;
   guestsText?: T;
   guestsButtonLabel?: T;

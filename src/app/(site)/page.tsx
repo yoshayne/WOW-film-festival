@@ -1,6 +1,6 @@
 import { ArrowRight, CalendarDays, Ticket } from 'lucide-react'
 import type { Metadata } from 'next'
-import { getClient, mediaUrl, shareMetadata } from '../../lib'
+import { getClient, mediaUrl, shareMetadata, submissionsOpen } from '../../lib'
 import { SmartLink } from '../../components/Blocks'
 import { GuestCard } from '../../components/GuestCard'
 import { CategoryStrip } from '../../components/CategoryStrip'
@@ -54,6 +54,7 @@ export default async function Home() {
   const scrolling = shownGuests.length > 3 // more than 3 guests → the row glides on its own
   const emptySlots = Math.max(0, 3 - shownGuests.length) // kept as blank space so the row keeps its layout
   const ticketUrl = settings?.ticketUrl || '/passes'
+  const subsOpen = submissionsOpen(settings)
 
   let sponsors: any[] = []
   if (h.showSponsors !== false) {
@@ -98,6 +99,22 @@ export default async function Home() {
         </div>
         <CategoryStrip items={cats} />
       </section>
+
+      {h.showSubmissionsBanner !== false ? (
+        <section className="sub-banner">
+          <div className="wrap sub-banner-in">
+            <p>
+              {subsOpen
+                ? v(h.bannerOpenText, 'Submissions are open! Early deadline Jan 14.')
+                : v(h.bannerSoonText, 'Film submissions are opening soon.')}
+            </p>
+            <SmartLink href="/film-submissions" className="btn btn-fill btn-sm">
+              {subsOpen ? 'Submit your film' : 'Get notified'}
+              <ArrowRight />
+            </SmartLink>
+          </div>
+        </section>
+      ) : null}
 
       <section className="featured">
         <div className="wrap">

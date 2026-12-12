@@ -434,3 +434,11 @@ a.ci-row:hover { color: var(--cyan); }
 /* home sponsor strip: logos keep their original colours on tiles */
 .sponsors-strip .sp-tile { --h: 56px; --w: 150px; }
 @media (max-width: 760px) { .sponsors-strip .sp-tile { --w: 30%; --h: 44px; } }
+
+/* film submissions banner on the home page */
+.sub-banner { background: linear-gradient(90deg, #ff2f92 0%, #b3188f 45%, #5a1fa8 100%); border-top: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); }
+.sub-banner-in { display: flex; align-items: center; justify-content: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
+.sub-banner p { margin: 0; font-family: var(--head); font-weight: 700; font-size: 22px; letter-spacing: .02em; color: #fff; text-align: center; }
+.sub-banner .btn { background: #fff; color: #1a0b2e; border-color: #fff; flex: 0 0 auto; }
+.sub-banner .btn:hover { background: #b6ff3b; border-color: #b6ff3b; }
+@media (max-width: 760px) { .sub-banner-in { flex-direction: column; gap: 10px; padding-top: 3.5vw; padding-bottom: 3.5vw; } .sub-banner p { font-size: 4.4vw; } }

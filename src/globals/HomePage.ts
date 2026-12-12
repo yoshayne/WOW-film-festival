@@ -57,6 +57,16 @@ export const HomePage: GlobalConfig = {
     },
     {
       type: 'collapsible',
+      label: 'Film submissions banner',
+      admin: { initCollapsed: true },
+      fields: [
+        { name: 'showSubmissionsBanner', type: 'checkbox', label: 'Show the banner', defaultValue: true, admin: { description: 'A band under the top picture that leads to the Film Submissions page. It changes by itself when submissions open (see Site Settings → Film submissions).' } },
+        { name: 'bannerSoonText', type: 'text', label: 'Text while "opening soon"', admin: { description: 'Leave empty for: Film submissions are opening soon.' } },
+        { name: 'bannerOpenText', type: 'text', label: 'Text when submissions are open', admin: { description: 'Leave empty for: Submissions are open! Early deadline Jan 14.' } },
+      ],
+    },
+    {
+      type: 'collapsible',
       label: 'Featured guests',
       fields: [
         { name: 'guestsHeading', type: 'text', defaultValue: 'Featured Guests' },

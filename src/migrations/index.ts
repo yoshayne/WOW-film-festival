@@ -16,6 +16,7 @@ import * as migration_20261205_160016_team_grid from './20261205_160016_team_gri
 import * as migration_20261206_003845_editable_pages from './20261206_003845_editable_pages';
 import * as migration_20261212_191744_share_images from './20261212_191744_share_images';
 import * as migration_20261212_231746_submissions_open_date from './20261212_231746_submissions_open_date';
+import * as migration_20261212_233026_submissions_banner from './20261212_233026_submissions_banner';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261212_231746_submissions_open_date.up,
     down: migration_20261212_231746_submissions_open_date.down,
-    name: '20261212_231746_submissions_open_date'
+    name: '20261212_231746_submissions_open_date',
+  },
+  {
+    up: migration_20261212_233026_submissions_banner.up,
+    down: migration_20261212_233026_submissions_banner.down,
+    name: '20261212_233026_submissions_banner'
   },
 ];

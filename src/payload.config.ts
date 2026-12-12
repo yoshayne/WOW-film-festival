@@ -30,6 +30,19 @@ const useBucket = Boolean(process.env.BUCKET_NAME && bucketEndpoint)
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || undefined,
+  // Allow the admin and forms to work from every address the site is served on.
+  csrf: [
+    process.env.NEXT_PUBLIC_SERVER_URL || '',
+    'https://wsofestival.com',
+    'https://www.wsofestival.com',
+    'https://wso-film-festival-production.up.railway.app',
+  ].filter(Boolean),
+  cors: [
+    process.env.NEXT_PUBLIC_SERVER_URL || '',
+    'https://wsofestival.com',
+    'https://www.wsofestival.com',
+    'https://wso-film-festival-production.up.railway.app',
+  ].filter(Boolean),
   admin: {
     user: Users.slug,
     meta: { titleSuffix: ' – WSO Admin' },

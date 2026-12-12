@@ -166,7 +166,7 @@ export const Pages: CollectionConfig = {
     group: 'Content',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     livePreview: {
-      url: ({ data }) => `${process.env.NEXT_PUBLIC_SERVER_URL || ''}/preview?id=${data?.id ?? ''}`,
+      url: ({ data }) => `/preview?id=${data?.id ?? ''}`,
       openByDefault: true,
     },
     description: 'Create new pages here. Add sections, then publish. Add the page to the menu in Site Settings.',

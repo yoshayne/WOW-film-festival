@@ -1,5 +1,6 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import { headers } from 'next/headers'
 
 export const getClient = async () => getPayload({ config })
 
@@ -8,7 +9,9 @@ type MediaLike = { url?: string | null; sizes?: Record<string, { url?: string | 
 /** Returns an image URL from an uploaded Media item, or the fallback when none was chosen. */
 export function mediaUrl(m: MediaLike, size?: string, fallback?: string): string | undefined {
   if (m && typeof m === 'object') {
-    return (size && m.sizes?.[size]?.url) || m.url || fallback || undefined
+    const u = (size && m.sizes?.[size]?.url) || m.url
+    // Make uploaded-image links relative so they work on any domain (Railway URL or wsofestival.com).
+    return u ? u.replace(/^https?:\/\/[^/]+(?=\/api\/)/, '') : fallback || undefined
   }
   return fallback
 }
@@ -40,6 +43,20 @@ export const DEFAULT_NAV = [
 
 const SITE_NAME = 'WSO TV & Film Festival'
 export const SITE_URL = (process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000').replace(/\/+$/, '')
+
+/** The address the visitor is actually using (wsofestival.com, the Railway URL, ...). Falls back to SITE_URL. */
+export async function getOrigin(): Promise<string> {
+  try {
+    const h = await headers()
+    const host = (h.get('x-forwarded-host') || h.get('host') || '').split(',')[0].trim()
+    if (!host) return SITE_URL
+    const local = /^(localhost|127\.0\.0\.1)(:|$)/.test(host)
+    const proto = (h.get('x-forwarded-proto') || (local ? 'http' : 'https')).split(',')[0].trim()
+    return `${proto}://${host}`
+  } catch {
+    return SITE_URL
+  }
+}
 
 /** Default share pictures shipped with the site (1200x630). Staff can override them in the admin. */
 export const DEFAULT_SHARE_IMAGE = '/brand/share-home.jpg'

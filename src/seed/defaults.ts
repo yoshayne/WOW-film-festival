@@ -6,14 +6,14 @@ import { doc, h2, p, ul } from './lexical'
 // They are created once, then belong to the staff: edit or delete them freely in the admin.
 const TEAM_MEMBERS = [
   { name: 'Tangie Beaty', role: 'Executive Producer' },
-  { name: 'Josetra Baxter', role: 'Executive Producer' },
   { name: 'Tamara Finkbeiner', role: 'Executive Producer' },
+  { name: 'Josetra Baxter', role: 'Executive Producer' },
+  { name: 'Donna Johnson', role: 'Producer' },
+  { name: 'Tanisha Brown', role: 'Festival Producer' },
   { name: 'Shayne Johnson', role: 'Visual Communications Director' },
-  { name: 'Donna Johnson', role: 'Technical Experience Director' },
-  { name: 'Tanisha Brown', role: 'Festival Director' },
+  { name: 'Open position', role: 'Festival Coordinator' },
   { name: 'Open position', role: 'Festival Coordinator' },
   { name: 'Open position', role: 'Festival Administrative Assistant' },
-  { name: 'Open position', role: 'Festival Experience Coordinator' },
 ]
 
 // Plain-text version, used only to recognise and upgrade an older About page.
@@ -524,5 +524,38 @@ export async function addSponsorLogos(payload: Payload) {
     payload.logger.info('Partner logos added to Sponsors.')
   } catch {
     payload.logger.warn('Partner logos were not added this time; will retry on the next start.')
+  }
+}
+
+/** One time: puts the About page team in the new order with the new titles, keeping each person's uploaded photo. */
+export async function reorderTeam(payload: Payload) {
+  try {
+    const settings: any = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const applied: string = settings?.appliedPatches || ''
+    if (applied.includes('team-order-2027')) return
+    const page: any = (await payload.find({ collection: 'pages', where: { slug: { equals: 'about' } }, limit: 1, depth: 0 })).docs[0]
+    if (!page) return
+    const sections = page.sections ?? []
+    const grid = sections.find((b: any) => b.blockType === 'teamGrid')
+    if (grid) {
+      const old: any[] = [...(grid.members ?? [])]
+      const take = (pred: (m: any) => boolean) => {
+        const i = old.findIndex(pred)
+        return i >= 0 ? old.splice(i, 1)[0] : null
+      }
+      const isOpen = (m: any) => /^open/i.test(m.name || '')
+      const members = TEAM_MEMBERS.map((t) => {
+        const found = t.name === 'Open position' ? take((m) => isOpen(m) && m.role === t.role) || take(isOpen) : take((m) => m.name === t.name)
+        return { ...(found ?? {}), name: t.name, role: t.role }
+      })
+      // Anyone else staff added by hand stays at the end.
+      members.push(...old)
+      const next = sections.map((b: any) => (b === grid ? { ...b, members } : b))
+      await payload.update({ collection: 'pages', id: page.id, data: { sections: next, _status: 'published' } as any, draft: false })
+      payload.logger.info('About page team reordered.')
+    }
+    await payload.updateGlobal({ slug: 'site-settings', data: { appliedPatches: `${applied} team-order-2027`.trim() } as any })
+  } catch {
+    payload.logger.warn('Team order was not updated this time; will retry on the next start.')
   }
 }

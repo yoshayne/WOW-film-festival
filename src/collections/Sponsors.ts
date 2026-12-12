@@ -6,7 +6,7 @@ export const TIERS = [
   { label: 'Gold Sponsor', value: 'gold' },
   { label: 'Silver Sponsor', value: 'silver' },
   { label: 'Bronze Sponsor', value: 'bronze' },
-  { label: 'Community Partner', value: 'community' },
+  { label: 'Community Partners', value: 'community' },
   { label: 'Media Partner', value: 'media' },
 ]
 

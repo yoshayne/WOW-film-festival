@@ -490,3 +490,39 @@ export async function addPosters(payload: Payload) {
     payload.logger.warn('Posters were not added this time; will retry on the next start.')
   }
 }
+
+const SPONSOR_LOGOS = [
+  { name: 'City of Columbia', file: 'city-of-columbia.png', light: false },
+  { name: 'Experience Columbia SC', file: 'experience-columbia-sc.png', light: false },
+  { name: 'Destined 2 WOW Foundation', file: 'destined-2-wow.png', light: true },
+  { name: 'WOW Studio One', file: 'wow-studio-one.png', light: true },
+  { name: 'SCAS', file: 'scas.png', light: true },
+]
+
+/** One time: adds the five partner logos as Sponsors (they show on the Sponsors page and the home page strip). Edit or delete them in the admin afterwards. */
+export async function addSponsorLogos(payload: Payload) {
+  try {
+    const settings: any = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const applied: string = settings?.appliedPatches || ''
+    if (applied.includes('sponsor-logos-2027')) return
+    let order = 10
+    for (const lg of SPONSOR_LOGOS) {
+      order += 10
+      const exists = await payload.find({ collection: 'sponsors', where: { name: { equals: lg.name } }, limit: 1, depth: 0 })
+      if (exists.docs.length) continue
+      const media = await payload.create({
+        collection: 'media',
+        data: { alt: `${lg.name} logo` } as any,
+        filePath: path.resolve(process.cwd(), 'public', 'brand', 'sponsors', lg.file),
+      })
+      await payload.create({
+        collection: 'sponsors',
+        data: { name: lg.name, logo: media.id, logoIsLight: lg.light, tier: 'community', sortOrder: order, year: 2027, published: true } as any,
+      })
+    }
+    await payload.updateGlobal({ slug: 'site-settings', data: { appliedPatches: `${applied} sponsor-logos-2027`.trim() } as any })
+    payload.logger.info('Partner logos added to Sponsors.')
+  } catch {
+    payload.logger.warn('Partner logos were not added this time; will retry on the next start.')
+  }
+}

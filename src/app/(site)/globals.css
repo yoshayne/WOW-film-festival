@@ -435,10 +435,12 @@ a.ci-row:hover { color: var(--cyan); }
 .sponsors-strip .sp-tile { --h: 56px; --w: 150px; }
 @media (max-width: 760px) { .sponsors-strip .sp-tile { --w: 30%; --h: 44px; } }
 
-/* film submissions banner on the home page */
-.sub-banner { background: linear-gradient(90deg, #ff2f92 0%, #b3188f 45%, #5a1fa8 100%); border-top: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); }
-.sub-banner-in { display: flex; align-items: center; justify-content: center; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
-.sub-banner p { margin: 0; font-family: var(--head); font-weight: 700; font-size: 22px; letter-spacing: .02em; color: #fff; text-align: center; }
-.sub-banner .btn { background: #fff; color: #1a0b2e; border-color: #fff; flex: 0 0 auto; }
-.sub-banner .btn:hover { background: #b6ff3b; border-color: #b6ff3b; }
-@media (max-width: 760px) { .sub-banner-in { flex-direction: column; gap: 10px; padding-top: 3.5vw; padding-bottom: 3.5vw; } .sub-banner p { font-size: 4.4vw; } }
+/* film submissions banner on the home page: the whole band is one big link */
+.sub-banner { display: block; width: 100%; background: linear-gradient(90deg, #ff2f92 0%, #b3188f 45%, #5a1fa8 100%); border-top: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); color: #fff; text-decoration: none; transition: filter .2s; }
+.sub-banner:hover { filter: brightness(1.12); }
+.sub-banner-in { display: flex; align-items: center; justify-content: center; gap: 28px; padding-top: 24px; padding-bottom: 24px; }
+.sub-banner-text { font-family: var(--head); font-weight: 700; font-size: 30px; letter-spacing: .02em; text-align: center; }
+.sub-banner-cta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--head); font-weight: 700; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; border-bottom: 2px solid rgba(255,255,255,.8); padding-bottom: 2px; }
+.sub-banner-cta svg { width: 20px; height: 20px; transition: transform .2s; }
+.sub-banner:hover .sub-banner-cta svg { transform: translateX(4px); }
+@media (max-width: 760px) { .sub-banner-in { flex-direction: column; gap: 2vw; padding-top: 5vw; padding-bottom: 5vw; } .sub-banner-text { font-size: 5.4vw; } .sub-banner-cta { font-size: 3.6vw; } .sub-banner-cta svg { width: 4vw; height: 4vw; } }

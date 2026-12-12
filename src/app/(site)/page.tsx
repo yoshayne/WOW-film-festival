@@ -101,19 +101,16 @@ export default async function Home() {
       </section>
 
       {h.showSubmissionsBanner !== false ? (
-        <section className="sub-banner">
-          <div className="wrap sub-banner-in">
-            <p>
+        <SmartLink href="/film-submissions" className="sub-banner">
+          <span className="wrap sub-banner-in">
+            <span className="sub-banner-text">
               {subsOpen
                 ? v(h.bannerOpenText, 'Submissions are open! Early deadline Jan 14.')
                 : v(h.bannerSoonText, 'Film submissions are opening soon.')}
-            </p>
-            <SmartLink href="/film-submissions" className="btn btn-fill btn-sm">
-              {subsOpen ? 'Submit your film' : 'Get notified'}
-              <ArrowRight />
-            </SmartLink>
-          </div>
-        </section>
+            </span>
+            <span className="sub-banner-cta">{subsOpen ? 'Submit your film' : 'Get notified'}<ArrowRight /></span>
+          </span>
+        </SmartLink>
       ) : null}
 
       <section className="featured">
